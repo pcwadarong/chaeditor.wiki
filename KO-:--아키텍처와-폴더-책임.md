@@ -1,4 +1,4 @@
-[English](../architecture-and-folder-ownership.md) | 한국어
+[English](https://github.com/pcwadarong/chaeditor/wiki/EN-%3A-Architecture-and-Folder-Ownership) | 한국어
 
 이 문서는 `chaeditor`의 현재 폴더 구조와 각 영역의 책임을 설명합니다.
 
