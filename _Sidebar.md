@@ -1,5 +1,5 @@
 ## EN
-- [EN] Architecture and Folder Ownership 
+- [[EN : Architecture and Folder Ownership]]
 -
 
 ## KO
