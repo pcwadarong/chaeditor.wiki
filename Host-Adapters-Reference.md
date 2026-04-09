@@ -1,3 +1,5 @@
+KO [[Host Adapter 레퍼런스]]
+
 This page is the TypeScript-first reference for all adapters in `chaeditor`.
 Read it when you need the exact function signature, parameter types, or the return shape of a specific adapter.
 
