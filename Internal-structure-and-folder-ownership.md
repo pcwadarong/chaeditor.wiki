@@ -1,6 +1,7 @@
 [[내부 구조와 폴더 역할]]
 
-This page describes the current folder responsibilities in `chaeditor`.
+This page describes the current folder structure and ownership boundaries in `chaeditor`.
+Use it when you need to decide where a change belongs before editing internal code.
 
 ## Top-level package structure
 
@@ -96,7 +97,7 @@ Use this area for:
 
 Keep this area reusable and free of editor-specific business naming unless it is a true shared dependency.
 
-## Practical rule
+## Placement rule
 
 When deciding where a change belongs:
 
