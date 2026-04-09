@@ -5,7 +5,7 @@ Read it when you need the exact function signature, parameter types, or the retu
 
 For guidance on which adapters to wire first, see `Introduction / Host Adapters` in Storybook or the [Next.js integration guide](./nextjs-integration.md).
 
----
+<br/>
 
 ## Two adapter shapes
 
