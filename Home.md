@@ -77,7 +77,7 @@ If you are using `chaeditor` for the first time, this order is usually the least
 
 ## 함께 보면 좋은 곳
 
-- [README](https://github.com/pcwadarong/chaeditor#readme)
-- [CONTRIBUTING](https://github.com/pcwadarong/chaeditor/blob/main/CONTRIBUTING.md)
+- [README](https://github.com/pcwadarong/chaeditor/README.ko.md)
+- [CONTRIBUTING](https://github.com/pcwadarong/chaeditor/blob/main/CONTRIBUTING.ko.md)
 - [스토리북](https://www.chromatic.com/library?appId=69cd38a84da2f3f99e158f5c)
 - [npm 패키지](https://www.npmjs.com/package/chaeditor)
