@@ -1,8 +1,7 @@
-[[Choosing import paths]]
+EN [[Choosing import paths]]
 
-> 이 문서는 publish된 각 entrypoint의 역할과 선택 기준을 정리합니다.
-
-<br/>
+이 문서는 publish된 각 entrypoint의 역할과 선택 기준을 정리합니다.
+프레임워크 가이드보다 패키지 구조 자체를 먼저 파악해야 할 때 참고합니다.
 
 ## 설치 방식
 
