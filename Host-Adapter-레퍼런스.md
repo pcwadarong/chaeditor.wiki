@@ -3,7 +3,7 @@
 이 문서는 `chaeditor`에서 사용하는 모든 adapter를 TypeScript 기준으로 정리한 레퍼런스입니다.
 특정 adapter의 정확한 함수 시그니처, 파라미터 타입, 반환 형태가 필요할 때 참고합니다.
 
-어떤 adapter를 먼저 연결해야 하는지에 대한 판단 기준은 Storybook의 `Introduction / Host Adapters` 또는 [Next.js 통합 가이드](./nextjs-integration.md)에서 확인할 수 있습니다.
+어떤 adapter를 먼저 연결해야 하는지에 대한 판단 기준은 Storybook의 `Introduction / Host Adapters` 또는 [[Next.js에서 chaeditor 붙이기]] 에서 확인할 수 있습니다.
 
 ---
 
