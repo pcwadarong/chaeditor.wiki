@@ -1,4 +1,4 @@
-[[배포 체크리스트]]
+[[릴리즈 전 체크리스트]]
 
 Use this checklist when a change affects how consumers install, import, style, or render the package.
 
