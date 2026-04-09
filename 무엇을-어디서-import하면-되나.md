@@ -1,6 +1,8 @@
 [[Choosing import paths]]
 
-이 문서는 publish된 각 entrypoint가 무엇을 위한 것인지, 언제 import해야 하는지 정리합니다.
+> 이 문서는 publish된 각 entrypoint의 역할과 선택 기준을 정리합니다.
+
+<br/>
 
 ## 설치 방식
 
@@ -11,8 +13,8 @@ subpath를 별도 패키지처럼 설치하는 구조는 아닙니다.
 npm install react react-dom chaeditor
 ```
 
-그다음 필요한 entrypoint만 골라 import합니다.
-실제 앱 코드에서는 루트 `chaeditor`보다 `chaeditor/react`, `chaeditor/core`를 우선해서 쓰는 편이 좋습니다.
+설치 후에는 필요한 entrypoint만 선택해 import합니다.
+앱 코드에서는 루트 `chaeditor`보다 `chaeditor/react`, `chaeditor/core`를 우선 사용하는 구성을 권장합니다.
 
 ## Entry points
 
@@ -29,7 +31,7 @@ npm install react react-dom chaeditor
 
 ### `chaeditor/styles.css`
 
-이 경로를 쓰면 좋은 경우:
+이 경로를 권장하는 경우:
 
 - 추가 설정 없이 패키지 기본 스타일을 바로 쓰고 싶을 때
 - math를 렌더링할 때
@@ -37,7 +39,7 @@ npm install react react-dom chaeditor
 
 ### `chaeditor/styles-lite.css`
 
-이 경로를 쓰면 좋은 경우:
+이 경로를 권장하는 경우:
 
 - 앱에서 math를 렌더링하지 않을 때
 - 이미 app 전역에서 `katex/dist/katex.min.css`를 import하고 있을 때
@@ -86,13 +88,13 @@ import 'katex/dist/katex.min.css';
 
 ## Tree-shaking 기준
 
-선택적 사용은 아래 기준입니다.
+선택적 사용은 아래 기준으로 동작합니다.
 
 - subpath import
 - bundler tree-shaking
 
 즉 여러 npm 패키지를 따로 설치하는 방식이 아닙니다.
-루트 `chaeditor` import는 호환용으로 남겨두되, 예시나 실제 앱 코드에서는 기본 선택지로 두지 않는 편이 좋습니다.
+루트 `chaeditor` import는 호환용으로 유지되지만, 예시나 실제 앱 코드에서는 기본 선택지로 권장하지 않습니다.
 
 ## Import 예시
 
