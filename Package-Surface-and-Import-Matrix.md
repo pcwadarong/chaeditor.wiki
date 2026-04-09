@@ -1,4 +1,4 @@
-English | [한국어](./ko/package-surface-and-import-matrix.md)
+[[패키지 표면과 import 매트릭스]]
 
 This page explains what each published entrypoint is for and when to import it.
 
