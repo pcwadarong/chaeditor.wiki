@@ -1,6 +1,4 @@
-# Architecture and Folder Ownership
-
-English | [한국어](https://github.com/pcwadarong/chaeditor/wiki/KO-%3A--%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%EC%99%80-%ED%8F%B4%EB%8D%94-%EC%B1%85%EC%9E%84)
+[[아키텍처와 폴더 책임]]
 
 This page describes the current folder responsibilities in `chaeditor`.
 
