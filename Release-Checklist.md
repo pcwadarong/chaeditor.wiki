@@ -1,4 +1,4 @@
-[[릴리즈 전 체크리스트]]
+KO [[릴리즈 전 체크리스트]]
 
 Use this checklist when a change affects how consumers install, import, style, or render the package.
 It is intended for release-sensitive changes rather than routine feature verification.
