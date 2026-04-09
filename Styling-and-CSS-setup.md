@@ -1,6 +1,7 @@
 [[스타일 붙이기]]
 
 This page explains how to choose between `chaeditor/styles.css` and `chaeditor/styles-lite.css`, where to import them, and what to verify when styling looks wrong in a consumer app.
+Use it when styling decisions matter more than framework-specific setup details.
 
 ## Start here
 
@@ -11,13 +12,13 @@ Choose one CSS entrypoint:
 | `chaeditor/styles.css` | you want the safest default, or you render math | package styles, Panda output, KaTeX styles, KaTeX fonts |
 | `chaeditor/styles-lite.css` | you intentionally own KaTeX styling, or you do not render math | package styles without KaTeX runtime styles |
 
-Safe default:
+Recommended default:
 
 ```tsx
 import 'chaeditor/styles.css';
 ```
 
-Lighter path:
+Lighter option:
 
 ```tsx
 import 'chaeditor/styles-lite.css';
