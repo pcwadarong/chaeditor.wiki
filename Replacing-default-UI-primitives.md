@@ -106,6 +106,6 @@ Available presets include:
 
 ## Related docs
 
-- [[CSS Setup]](./css-setup.md)
-- [Next.js Integration](./nextjs-integration.md)
-- [Package Surface and Import Matrix](./package-surface-and-import-matrix.md)
+- [[Integrating chaeditor in Next.js]]
+- [[Styling and CSS setup]]
+- [[Choosing import paths]]
