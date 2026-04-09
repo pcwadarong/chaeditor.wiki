@@ -107,6 +107,6 @@ host 컴포넌트로 감싸더라도 전달받은 `className` 계열 props는 �
 
 ## 함께 보면 좋은 문서
 
-- [CSS 설정 가이드](./css-setup.md)
-- [Next.js 통합 가이드](./nextjs-integration.md)
-- [패키지 표면과 import 매트릭스](./package-surface-and-import-matrix.md)
+- [[Next.js에서 chaeditor 붙이기]]
+- [[스타일 붙이기]]
+- [[무엇을 어디서 import하면 되나]]
