@@ -1,11 +1,13 @@
+# chaeditor Wiki
+
 ## English
 
 This wiki collects the practical guides you need when you integrate `chaeditor` into a real app.
-It covers first setup, host route wiring, CSS setup, replacing default UI primitives, choosing import paths, and pre-release smoke checks.
+It covers first setup, host route wiring, CSS setup, host adapters, primitive replacement, import paths, and pre-release smoke checks.
 
 ## Start here
 
-If you are using `chaeditor` for the first time, this order is usually the least confusing:
+If you are using `chaeditor` for the first time, this order is the most practical starting point:
 
 1. [[Integrating chaeditor in Next.js]]
 2. [[Styling and CSS setup]]
