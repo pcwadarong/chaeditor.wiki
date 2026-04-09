@@ -1,4 +1,4 @@
-[[]]
+[[기본 UI 컴포넌트 교체하기]]
 
 Use this guide when theme variables are not enough and your app needs to replace the actual UI shells that `chaeditor` renders.
 
