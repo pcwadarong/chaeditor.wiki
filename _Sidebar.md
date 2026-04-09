@@ -1,3 +1,5 @@
+[[HOME]]
+
 ## EN
 - [[Integrating chaeditor in Next.js]]
 - [[Styling and CSS setup]]
