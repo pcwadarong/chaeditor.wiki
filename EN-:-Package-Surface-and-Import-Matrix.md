@@ -21,7 +21,8 @@ Then import only the entrypoints you need.
 | `chaeditor/core` | pure helpers and public contracts | markdown utilities, theme vars, server-safe logic | no |
 | `chaeditor/default-host` | bundled upload adapter implementations | quick start or demos | yes |
 | `chaeditor/panda-primitives` | bundled Panda primitive shells | reuse or wrap package default primitives | yes |
-| `chaeditor/styles.css` | bundled styles and theme tokens | default package styling | yes, but usually expected |
+| `chaeditor/styles.css` | bundled styles, theme tokens, KaTeX styles, and KaTeX fonts | safest default styling path | yes |
+| `chaeditor/styles-lite.css` | bundled styles and theme tokens without KaTeX runtime styles | lighter styling path when the host owns KaTeX CSS or does not render math | yes |
 
 ## Recommended combinations
 
