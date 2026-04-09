@@ -1,5 +1,3 @@
-# chaeditor Wiki
-
 ## English
 
 This wiki collects the practical guides you need when you integrate `chaeditor` into a real app.
