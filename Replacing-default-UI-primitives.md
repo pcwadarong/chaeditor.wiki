@@ -1,6 +1,7 @@
 [[기본 UI 컴포넌트 교체하기]]
 
-Use this guide when theme variables are not enough and your app needs to replace the actual UI shells that `chaeditor` renders.
+Use this guide when theme variables are not enough and your app needs to replace the actual UI shells rendered by `chaeditor`.
+It focuses on `primitiveRegistry` as the package contract for swapping host-owned primitives into editor surfaces.
 
 `primitiveRegistry` lets you replace:
 
@@ -19,7 +20,7 @@ Use `primitiveRegistry` when:
 - className hooks are not enough
 - the package visuals need to match host UI shells exactly
 
-Do not reach for `primitiveRegistry` first if you only need:
+Do not start with `primitiveRegistry` if you only need:
 
 - color changes
 - font changes
@@ -53,7 +54,7 @@ const Example = () => (
 );
 ```
 
-This is often enough to validate the replacement pattern before you touch modal, tooltip, or popover shells.
+This is often enough to validate the replacement pattern before you change modal, tooltip, or popover shells.
 
 ## Typical rollout order
 
@@ -105,6 +106,6 @@ Available presets include:
 
 ## Related docs
 
-- [CSS Setup](./css-setup.md)
+- [[CSS Setup]](./css-setup.md)
 - [Next.js Integration](./nextjs-integration.md)
 - [Package Surface and Import Matrix](./package-surface-and-import-matrix.md)
