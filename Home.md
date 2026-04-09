@@ -1,7 +1,6 @@
 ## English
 
 This wiki collects the practical guides you need when you integrate `chaeditor` into a real app.
-
 It covers first setup, host route wiring, CSS setup, replacing default UI primitives, choosing import paths, and pre-release smoke checks.
 
 ## Start here
@@ -45,7 +44,6 @@ If you are using `chaeditor` for the first time, this order is usually the least
 ## 한국어
 
 이 위키는 `chaeditor`를 실제 앱에 붙일 때 필요한 문서를 모아둔 곳입니다.
-
 처음 설치하는 단계부터 host route 연결, CSS 선택, 기본 UI 교체, import 경로 선택, 릴리즈 전 packed tarball 확인까지 실제 작업 순서에 맞춰 정리했습니다.
 
 ## 처음 시작한다면
