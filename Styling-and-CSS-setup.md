@@ -1,4 +1,4 @@
-[[CSS 설정 가이드]]
+[[스타일 붙이기]]
 
 This page explains how to choose between `chaeditor/styles.css` and `chaeditor/styles-lite.css`, where to import them, and what to verify when styling looks wrong in a consumer app.
 
