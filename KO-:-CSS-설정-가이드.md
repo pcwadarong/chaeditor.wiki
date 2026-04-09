@@ -1,4 +1,4 @@
-[English](../css-setup.md) | 한국어
+[[EN : CSS Setup]]
 
 이 문서는 `chaeditor/styles.css`와 `chaeditor/styles-lite.css` 중 무엇을 골라야 하는지, 어디서 import해야 하는지, 실제 소비자 앱에서 스타일이 깨질 때 무엇을 먼저 확인해야 하는지 정리합니다.
 
