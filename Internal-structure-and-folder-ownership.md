@@ -1,4 +1,4 @@
-[[아키텍처와 폴더 책임]]
+[[내부 구조와 폴더 역할]]
 
 This page describes the current folder responsibilities in `chaeditor`.
 
