@@ -1,6 +1,7 @@
-[[무엇을 어디서 import하면 되나]]
+KO [[무엇을 어디서 import하면 되나]]
 
-This page explains what each published entrypoint is for and when to import it.
+This page explains what each published entrypoint provides and when to import it.
+Use it when you need a package-level map rather than a framework-specific walkthrough.
 
 ## Installation model
 
