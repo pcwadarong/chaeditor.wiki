@@ -1,4 +1,4 @@
-KO [[한국어]]
+KO [[Next.js에서 chaeditor 붙이기]]
 
 This guide is for people integrating `chaeditor` into a Next.js App Router project for the first time.
 It is written as a practical walkthrough so you can create the right files, wire the right routes, and know what to verify before release.
