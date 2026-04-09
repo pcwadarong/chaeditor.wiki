@@ -3,6 +3,8 @@ KO [[무엇을 어디서 import하면 되나]]
 This page explains what each published entrypoint provides and when to import it.
 Read it when you need a package-level map before choosing a framework-specific guide.
 
+<br/>
+
 ## When to read this
 
 Use this page if:
@@ -10,6 +12,8 @@ Use this page if:
 - you are deciding which published subpaths your app actually needs
 - you need to explain the package surface to another engineer before implementation starts
 - you want to confirm whether a helper belongs to `react`, `core`, `default-host`, or a CSS entrypoint
+
+<br/>
 
 ## What you will get from this page
 
@@ -19,6 +23,8 @@ By the end of this page, you should be able to:
 - choose between `styles.css` and `styles-lite.css`
 - understand which subpaths are optional rather than required
 - avoid root-import examples when a more specific subpath is available
+
+<br/>
 
 ## Installation model
 
@@ -32,6 +38,8 @@ npm install react react-dom chaeditor
 After installation, import only the entrypoints your app needs.
 For application code, prefer `chaeditor/react` and `chaeditor/core` over the root `chaeditor` entrypoint.
 
+<br/>
+
 ## Entry points
 
 | Import path                  | What it contains                                                                       | Typical use                                                               | Optional |
@@ -42,6 +50,8 @@ For application code, prefer `chaeditor/react` and `chaeditor/core` over the roo
 | `chaeditor/panda-primitives` | bundled Panda primitive shells                                                         | reuse or wrap package defaults                                            | yes      |
 | `chaeditor/styles.css`       | bundled styles, theme tokens, KaTeX styles, and KaTeX fonts                            | safest default styling path                                               | yes      |
 | `chaeditor/styles-lite.css`  | bundled styles and theme tokens without KaTeX runtime styles                           | lighter styling path when the host owns KaTeX CSS or does not render math | yes      |
+
+<br/>
 
 ## Recommended combinations
 
@@ -78,6 +88,8 @@ For application code, prefer `chaeditor/react` and `chaeditor/core` over the roo
 - optional `chaeditor/styles.css`
 - optional `chaeditor/panda-primitives` only when you want the bundled Panda shells
 
+<br/>
+
 ## CSS entrypoints
 
 ### `chaeditor/styles.css`
@@ -102,6 +114,8 @@ If you use `chaeditor/styles-lite.css` and render math, also import:
 import "katex/dist/katex.min.css";
 ```
 
+<br/>
+
 ## Tree-shaking expectation
 
 Selective usage is based on:
@@ -111,6 +125,8 @@ Selective usage is based on:
 
 It is not based on installing multiple npm packages.
 The root `chaeditor` import is kept for compatibility, but it is not the path to recommend in examples or application code.
+
+<br/>
 
 ## Import examples
 
@@ -150,6 +166,8 @@ import {
 } from "chaeditor/panda-primitives";
 ```
 
+<br/>
+
 ## Common pitfalls
 
 ### Treating subpaths as separately installed packages
@@ -167,9 +185,3 @@ Prefer subpaths in documentation and application code.
 If you render math with `styles-lite.css`, the host must import `katex/dist/katex.min.css` separately.
 Without that import, math output will render structurally but not look correct.
 
-## Related pages
-
-- [[Styling and CSS setup]]
-- [[Integrating chaeditor in Next.js]]
-- [[Host Adapters Reference]]
-- [[Release Checklist]]

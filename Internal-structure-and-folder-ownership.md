@@ -3,6 +3,8 @@
 This page describes the current folder structure and ownership boundaries in `chaeditor`.
 Use it when you need to decide where a change belongs before editing internal code.
 
+<br/>
+
 ## When to read this
 
 Use this page if:
@@ -10,6 +12,8 @@ Use this page if:
 - you are about to change internal package code and need to choose the right layer first
 - a change could fit in `core`, `entities`, `features`, or `shared` and you want a placement rule
 - you are reviewing architecture drift or package-surface boundaries
+
+<br/>
 
 ## What you will get from this page
 
@@ -19,6 +23,8 @@ By the end of this page, you should be able to:
 - place a change in the right slice with less guesswork
 - distinguish public package surfaces from internal composition layers
 - avoid moving product-specific logic into shared or public optional surfaces
+
+<br/>
 
 ## Top-level package structure
 
@@ -32,6 +38,8 @@ By the end of this page, you should be able to:
 | `src/features/edit-markdown` | markdown authoring features and helper UI                      |
 | `src/widgets/editor`         | assembled editor surface                                       |
 | `src/shared`                 | shared UI, markdown rendering internals, config, and utilities |
+
+<br/>
 
 ## Ownership by area
 
@@ -114,6 +122,8 @@ Use this area for:
 
 Keep this area reusable and free of editor-specific business naming unless it is a true shared dependency.
 
+<br/>
+
 ## Placement rule
 
 When deciding where a change belongs:
@@ -124,6 +134,8 @@ When deciding where a change belongs:
 - put authoring behavior in `features/edit-markdown`
 - put final composition in `widgets/editor`
 - put reusable building blocks in `shared`
+
+<br/>
 
 ## Common pitfalls
 
@@ -141,8 +153,3 @@ It should not absorb application-specific API behavior.
 
 If a change assembles multiple editor surfaces into a product-ready shell, it usually belongs closer to `widgets/editor` than `core`.
 
-## Related pages
-
-- [[Choosing import paths]]
-- [[Integrating chaeditor in Next.js]]
-- [[Release Checklist]]

@@ -1,5 +1,7 @@
 [[Home]]
 
+<br/>
+
 ## EN
 
 ### Setup
@@ -15,6 +17,8 @@
 - [[Complex surfaces and host ownership]]
 - [[Release Checklist]]
 - [[Internal structure and folder ownership]]
+
+<br/>
 
 ## KO
 

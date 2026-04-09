@@ -3,6 +3,8 @@ EN [[Complex surfaces and host ownership]]
 이 문서는 패키지 기본 UI가 어느 정도 완성된 표면으로 느껴질 때, 그것을 그대로 둘지, 확장할지, host 앱이 직접 소유할지를 판단하기 위한 가이드입니다.
 단일 primitive 교체보다 범위가 큰 surface를 중심으로 설명합니다.
 
+<br/>
+
 ## 언제 이 문서를 읽어야 하나
 
 아래 상황이라면 이 문서를 보면 좋습니다.
@@ -10,6 +12,8 @@ EN [[Complex surfaces and host ownership]]
 - 기본 gallery, image viewer, code block이 충분히 가깝지만 완전히 맞지는 않는 경우
 - 패키지 UI를 유지할지, host 소유로 옮길지 팀 기준을 정해야 하는 경우
 - 변경이 routing, analytics, gesture, media action, 제품별 상호작용 규칙과 연결되는 경우
+
+<br/>
 
 ## 이 문서를 읽으면 얻을 수 있는 것
 
@@ -19,6 +23,8 @@ EN [[Complex surfaces and host ownership]]
 - 언제 host 소유가 정당화되는지
 - 시각적 차이와 행동/통합 차이를 구분하는 기준
 - 큰 surface를 교체할 때도 놓치면 안 되는 접근성 관점
+
+<br/>
 
 ## Gallery slider와 image viewer modal
 
@@ -40,6 +46,8 @@ EN [[Complex surfaces and host ownership]]
 - 이미지 렌더링 자체는 host adapter로 이미 일부 조정할 수 있습니다
 - 전체 viewer를 교체한다면 keyboard navigation, focus containment, zoom control, 설명용 label 같은 접근성 계약도 같이 가져가야 합니다
 
+<br/>
+
 ## Renderer code block
 
 ### 패키지 기본 구현을 유지해도 되는 경우
@@ -59,6 +67,8 @@ EN [[Complex surfaces and host ownership]]
 - code block은 markdown renderer 파이프라인의 일부이지, 별도 public component는 아닙니다
 - 교체는 보통 leaf component 하나를 바꾸는 수준이 아니라 renderer override나 renderer 구조 결정과 연결됩니다
 
+<br/>
+
 ## 판단 기준
 
 먼저 아래 질문을 보면 정리가 쉽습니다.
@@ -69,6 +79,8 @@ EN [[Complex surfaces and host ownership]]
 
 차이가 대부분 시각적이라면 패키지 기본 구현을 더 오래 유지해도 됩니다.
 반대로 제품 동작이나 통합 경계가 달라진다면 host 소유가 더 자연스러워집니다.
+
+<br/>
 
 ## 자주 막히는 지점
 
@@ -87,8 +99,3 @@ shell이 바뀌더라도 그 책임은 그대로 따라옵니다.
 code block은 markdown renderer 파이프라인 안에 있습니다.
 큰 변경은 leaf swap보다 renderer 수준 결정이 더 중요합니다.
 
-## 함께 보면 좋은 문서
-
-- [[Host Adapter 레퍼런스]]
-- [[기본 UI 컴포넌트 교체하기]]
-- [[Next.js에서 chaeditor 붙이기]]

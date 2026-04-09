@@ -3,6 +3,8 @@ EN [[Integrating chaeditor in Next.js]]
 이 문서는 `chaeditor`를 Next.js App Router 프로젝트에 처음 통합하는 사용자를 위한 실전 가이드입니다.
 어떤 파일을 만들고, 어떤 경계에서 host 구현을 넣어야 하는지, 배포 전 무엇을 확인해야 하는지까지 한 흐름으로 설명합니다.
 
+<br/>
+
 ## 언제 이 문서를 읽어야 하나
 
 아래 상황이라면 이 문서부터 보는 편이 좋습니다.
@@ -11,6 +13,8 @@ EN [[Integrating chaeditor in Next.js]]
 - 어떤 파일을 어디에 만들어야 하는지 먼저 알고 싶은 경우
 - 업로드나 preview fetch 연결 기준이 아직 모호한 경우
 - 계약 설명보다 실제 설정 순서를 우선 보고 싶은 경우
+
+<br/>
 
 ## 이 문서를 읽으면 얻을 수 있는 것
 
@@ -22,6 +26,8 @@ EN [[Integrating chaeditor in Next.js]]
 - 링크를 붙여 넣었을 때 OG preview 카드가 뜸
 - 배포 전에 무엇을 확인해야 하는지 알 수 있음
 
+<br/>
+
 ## 지원 요약
 
 - `chaeditor`는 Next.js에서 사용할 수 있는 React 패키지입니다
@@ -32,6 +38,8 @@ EN [[Integrating chaeditor in Next.js]]
   - `chaeditor/default-host`
   - `chaeditor/panda-primitives`
   - `chaeditor/styles.css`
+
+<br/>
 
 ## 서버 / 클라이언트 경계
 
@@ -51,6 +59,8 @@ EN [[Integrating chaeditor in Next.js]]
 - 작성 UI는 client boundary 안에서
 - upload, href 해석, preview metadata는 앱 쪽에서 소유
 
+<br/>
+
 ## 가장 짧은 추천 경로
 
 처음 통합할 때는 아래 순서를 권장합니다.
@@ -60,6 +70,8 @@ EN [[Integrating chaeditor in Next.js]]
 3. 기본 입력이 되는 것을 확인한 뒤 adapter를 붙입니다
 4. `createDefaultHostAdapters()`가 필요하면 그다음 route 파일을 만듭니다
 5. 이미지 업로드, 파일 첨부, 링크 붙여넣기를 각각 한 번씩 테스트합니다
+
+<br/>
 
 ## App Router 기본 구성
 
@@ -107,6 +119,8 @@ const EditorClient = () => {
 export default EditorClient;
 ```
 
+<br/>
+
 ## Host adapter 소유권
 
 `chaeditor`는 패키지 소유 UI와 host 소유 애플리케이션 동작을 명확히 분리하는 방향으로 설계되어 있습니다.
@@ -120,6 +134,8 @@ export default EditorClient;
 - 제품별 이미지 렌더링
 
 이렇게 해야 저장소, API, 라우팅 스택이 다른 제품에서도 editor 패키지를 재사용할 수 있습니다.
+
+<br/>
 
 ## 권장 파일 구조
 
@@ -141,6 +157,8 @@ app/
     link-preview/
       route.ts
 ```
+
+<br/>
 
 ## `createDefaultHostAdapters()` route 관례
 
@@ -190,6 +208,8 @@ export default EditorClient;
 
 앱에 이미 다른 route 이름이 있다면 helper 규칙에 맞추기보다 adapter를 직접 정의하는 편이 더 적절할 수 있습니다.
 
+<br/>
+
 ## 자주 막히는 지점
 
 ### Adapter보다 editor mount를 먼저 확인하지 않는 경우
@@ -207,9 +227,3 @@ export default EditorClient;
 스토리지 목적지, 인증, CDN 정책, 저장 방식은 host 앱 책임입니다.
 패키지에는 최종 URL과 preview metadata만 전달하면 됩니다.
 
-## 함께 보면 좋은 문서
-
-- [[Host Adapter 레퍼런스]]
-- [[무엇을 어디서 import하면 되나]]
-- [[스타일 붙이기]]
-- [[릴리즈 전 체크리스트]]

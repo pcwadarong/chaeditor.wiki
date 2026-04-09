@@ -3,6 +3,8 @@ KO [[Host Adapter 레퍼런스]]
 This page is the TypeScript-first reference for all adapters in `chaeditor`.
 Read it when you need the exact function signature, parameter types, or return shape of a specific adapter.
 
+<br/>
+
 ## When to read this
 
 Use this page if:
@@ -13,6 +15,8 @@ Use this page if:
 
 If you still need a step-by-step setup order, start with [[Integrating chaeditor in Next.js]].
 
+<br/>
+
 ## What you will get from this page
 
 By the end of this page, you should be able to:
@@ -21,6 +25,8 @@ By the end of this page, you should be able to:
 - identify the shared types used across adapter contracts
 - implement each adapter with the correct input and output shape
 - understand what the package falls back to when an adapter is omitted
+
+<br/>
 
 ## Two adapter shapes
 
@@ -50,6 +56,8 @@ type MarkdownEditorHostAdapters = MarkdownRendererHostAdapters & {
 };
 ```
 
+<br/>
+
 ## Supporting types
 
 Before reading each adapter signature, note the shared types they depend on:
@@ -73,6 +81,8 @@ type LinkEmbedData = {
 
 type PreviewImageSource = string | { src: string };
 ```
+
+<br/>
 
 ## Adapter signatures
 
@@ -232,6 +242,8 @@ Use this when the built-in viewer stays in place but the copy must match your pr
 
 **If omitted:** The package uses default labels.
 
+<br/>
+
 ## Common pitfalls
 
 ### Returning framework-specific data instead of the contract shape
@@ -249,8 +261,3 @@ This keeps tokens, rate limiting, and error handling under host control.
 `MarkdownEditorHostAdapters` extends `MarkdownRendererHostAdapters`.
 If the same app uses both surfaces, define shared adapters once and add editor-only adapters on top.
 
-## Related pages
-
-- [[Integrating chaeditor in Next.js]]
-- [[Choosing import paths]]
-- [[Complex surfaces and host ownership]]

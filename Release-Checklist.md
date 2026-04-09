@@ -3,6 +3,8 @@ KO [[릴리즈 전 체크리스트]]
 Use this checklist when a change affects how consumers install, import, style, or render the package.
 It is intended for release-sensitive changes rather than routine feature verification.
 
+<br/>
+
 ## When to read this
 
 Use this page if:
@@ -12,6 +14,8 @@ Use this page if:
 - you updated installation examples or public import guidance
 - you want a pre-release checklist that reflects how consumers actually install the package
 
+<br/>
+
 ## What you will get from this page
 
 By the end of this page, you should have:
@@ -20,6 +24,8 @@ By the end of this page, you should have:
 - a higher-confidence smoke path using a packed tarball
 - a visual checklist for renderer, assets, and embed flows
 - a structural checklist for exports, docs, and packaged files
+
+<br/>
 
 ## Run these first
 
@@ -36,6 +42,8 @@ Use these as the baseline whenever you touch:
 - generated build output
 - packaged assets such as fonts
 - install or import examples
+
+<br/>
 
 ## Higher-confidence smoke test
 
@@ -59,6 +67,8 @@ import "chaeditor/styles.css";
 import { MarkdownRenderer } from "chaeditor/react";
 ```
 
+<br/>
+
 ## What to verify visually
 
 Check at least the following:
@@ -69,6 +79,8 @@ Check at least the following:
 - preview cards still render
 - image, file, and video flows still insert the expected markdown
 
+<br/>
+
 ## What to verify structurally
 
 Confirm that:
@@ -78,6 +90,8 @@ Confirm that:
 - packed files include expected CSS and assets
 - `README.md` and `README.ko.md` still match the published package surface
 - related wiki pages are updated if public usage changed
+
+<br/>
 
 ## Common pitfalls
 
@@ -96,8 +110,3 @@ Otherwise the package surface and the docs drift apart quickly.
 Styles, fonts, icons, and preview cards can all regress while build commands still pass.
 For those changes, a quick visual pass is still part of the release contract.
 
-## Related pages
-
-- [[Integrating chaeditor in Next.js]]
-- [[Styling and CSS setup]]
-- [[Choosing import paths]]

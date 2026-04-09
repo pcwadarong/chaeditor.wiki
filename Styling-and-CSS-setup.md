@@ -3,6 +3,8 @@
 This page explains how to choose between `chaeditor/styles.css` and `chaeditor/styles-lite.css`, where to import them, and what to verify when styling looks wrong in a consumer app.
 Use it when styling decisions matter more than framework-specific setup details.
 
+<br/>
+
 ## When to read this
 
 Use this page if:
@@ -12,6 +14,8 @@ Use this page if:
 - the package looks correct in Storybook but different in a real consumer app
 - you want a predictable pre-release smoke path for CSS and packaged assets
 
+<br/>
+
 ## What you will get from this page
 
 By the end of this page, you should be able to:
@@ -20,6 +24,8 @@ By the end of this page, you should be able to:
 - know where package CSS should be imported
 - understand when `styles-lite.css` is a valid choice
 - verify styling issues in a packed consumer setup instead of only in local source mode
+
+<br/>
 
 ## Start here
 
@@ -49,6 +55,8 @@ import "chaeditor/styles-lite.css";
 import "katex/dist/katex.min.css";
 ```
 
+<br/>
+
 ## Where to import CSS
 
 Import package CSS once from your global app entry.
@@ -61,6 +69,8 @@ Common places:
 
 Avoid importing package CSS separately from many feature files unless your app deliberately uses route-level CSS splitting.
 
+<br/>
+
 ## When to choose `styles.css`
 
 Use `styles.css` when:
@@ -70,6 +80,8 @@ Use `styles.css` when:
 - you do not want to manage KaTeX styles or fonts separately
 - you are debugging a consumer app and want the simplest baseline first
 
+<br/>
+
 ## When to choose `styles-lite.css`
 
 Use `styles-lite.css` when:
@@ -78,6 +90,8 @@ Use `styles-lite.css` when:
 - your app does not render math
 - you want the package CSS bundle to stay smaller
 - your design system already owns the math styling decision
+
+<br/>
 
 ## Quick consumer smoke test
 
@@ -109,6 +123,8 @@ This catches issues such as:
 - font regressions
 - export-map problems that only show up after packing
 
+<br/>
+
 ## Common pitfalls
 
 ### Math renders but looks broken
@@ -135,8 +151,3 @@ pnpm pack --pack-destination .tmp
 This makes CSS load order harder to reason about and complicates debugging.
 Prefer a single global import unless your app intentionally splits CSS by route.
 
-## Related pages
-
-- [[Choosing import paths]]
-- [[Integrating chaeditor in Next.js]]
-- [[Release Checklist]]

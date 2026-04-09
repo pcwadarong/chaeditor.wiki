@@ -3,6 +3,8 @@ KO [[기본 UI 컴포넌트 교체하기]]
 Use this guide when theme variables are not enough and your app needs to replace the actual UI shells rendered by `chaeditor`.
 It focuses on `primitiveRegistry` as the package contract for swapping host-owned primitives into editor surfaces.
 
+<br/>
+
 ## When to read this
 
 Use this page if:
@@ -14,6 +16,8 @@ Use this page if:
 Do not start here if you only need color, font, or token changes.
 Those are usually better handled with `createChaeditorThemeVars()`.
 
+<br/>
+
 ## What you will get from this page
 
 By the end of this page, you should be able to:
@@ -22,6 +26,8 @@ By the end of this page, you should be able to:
 - start with the smallest useful `primitiveRegistry` override
 - understand which package surfaces are affected by each primitive
 - avoid the most common replacement mistakes
+
+<br/>
 
 ## Replaceable primitives
 
@@ -33,6 +39,8 @@ By the end of this page, you should be able to:
 - `Popover`
 - `Modal`
 - `Tooltip`
+
+<br/>
 
 ## Smallest useful example
 
@@ -65,6 +73,8 @@ const Example = () => (
 
 This is usually enough to validate the replacement pattern before you change modal, tooltip, or popover shells.
 
+<br/>
+
 ## Typical rollout order
 
 Recommended order:
@@ -72,6 +82,8 @@ Recommended order:
 1. start with `createChaeditorThemeVars()`
 2. replace `Button`, `Input`, or `Textarea` only if the host shell still needs to match more closely
 3. replace `Popover`, `Modal`, and `Tooltip` only after basic editor behavior is already stable
+
+<br/>
 
 ## What each primitive affects
 
@@ -83,6 +95,8 @@ Recommended order:
 | `Popover`  | toolbar token pickers and small overlays       |
 | `Modal`    | image and video flows                          |
 | `Tooltip`  | helper affordances and hover hints             |
+
+<br/>
 
 ## Common pitfalls
 
@@ -100,6 +114,8 @@ Even with custom shells, the package still expects its core layout and token CSS
 These shells usually need the package class hooks to preserve layout, positioning, and state styling.
 Wrap the host component, but keep the incoming `className`-style props flowing through.
 
+<br/>
+
 ## Templates
 
 Ready-to-adapt templates live in:
@@ -113,8 +129,3 @@ Available presets include:
 - styled-components
 - vanilla-extract
 
-## Related pages
-
-- [[Integrating chaeditor in Next.js]]
-- [[Styling and CSS setup]]
-- [[Choosing import paths]]

@@ -1,9 +1,13 @@
 # chaeditor Wiki
 
+<br/>
+
 ## English
 
 This wiki collects the practical developer documentation for integrating `chaeditor` into a real application.
 It focuses on setup order, package boundaries, host responsibilities, and release checks rather than UI showcase material.
+
+<br/>
 
 ## Start here
 
@@ -14,6 +18,8 @@ If you are using `chaeditor` for the first time, this is the most practical read
 3. [[Choosing import paths]]
 4. [[Host Adapters Reference]]
 5. [[Replacing default UI primitives]]
+
+<br/>
 
 ## Guide map
 
@@ -41,25 +47,23 @@ If you are using `chaeditor` for the first time, this is the most practical read
 - [[Internal structure and folder ownership]]
   Architecture guide for contributors who need to place changes in the correct internal layer.
 
+<br/>
+
 ## How to use this wiki
 
 - Use Storybook when you want to inspect UI behavior and surface-level examples.
 - Use this wiki when you need implementation guidance, package contracts, or release procedures.
 - Start with setup guides first, then move to reference pages only when the integration reaches that boundary.
 
-## Related links
 
-- [README](https://github.com/pcwadarong/chaeditor#readme)
-- [CONTRIBUTING](https://github.com/pcwadarong/chaeditor/blob/main/CONTRIBUTING.md)
-- [Storybook](https://www.chromatic.com/library?appId=69cd38a84da2f3f99e158f5c)
-- [npm package](https://www.npmjs.com/package/chaeditor)
-
----
+<br/>
 
 ## 한국어
 
 이 위키는 `chaeditor`를 실제 애플리케이션에 통합할 때 필요한 개발자 문서를 모아 둔 공간입니다.
 UI 소개보다 설정 순서, package 경계, host 책임, 릴리즈 전 점검 절차를 중심으로 정리했습니다.
+
+<br/>
 
 ## 처음 시작한다면
 
@@ -70,6 +74,8 @@ UI 소개보다 설정 순서, package 경계, host 책임, 릴리즈 전 점검
 3. [[무엇을 어디서 import하면 되나]]
 4. [[Host Adapter 레퍼런스]]
 5. [[기본 UI 컴포넌트 교체하기]]
+
+<br/>
 
 ## 문서 안내
 
@@ -97,15 +103,11 @@ UI 소개보다 설정 순서, package 경계, host 책임, 릴리즈 전 점검
 - [[내부 구조와 폴더 역할]]
   내부 기여 시 변경을 어느 레이어에 배치해야 하는지 판단하기 위한 아키텍처 문서입니다.
 
+<br/>
+
 ## 이 위키를 사용하는 방식
 
 - UI 동작과 예시는 Storybook에서 확인합니다.
 - 구현 가이드, package 계약, 릴리즈 절차는 이 위키를 기준으로 봅니다.
 - 처음에는 설정 문서부터 읽고, 통합이 진행된 뒤 필요한 시점에만 레퍼런스 문서로 넘어가면 됩니다.
 
-## 함께 보면 좋은 곳
-
-- [README](https://github.com/pcwadarong/chaeditor/blob/main/README.ko.md)
-- [CONTRIBUTING](https://github.com/pcwadarong/chaeditor/blob/main/CONTRIBUTING.ko.md)
-- [스토리북](https://www.chromatic.com/library?appId=69cd38a84da2f3f99e158f5c)
-- [npm 패키지](https://www.npmjs.com/package/chaeditor)

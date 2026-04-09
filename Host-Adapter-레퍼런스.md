@@ -3,6 +3,8 @@ EN [[Host Adapters Reference]]
 이 문서는 `chaeditor`에서 사용하는 adapter를 TypeScript 기준으로 정리한 레퍼런스입니다.
 특정 adapter의 정확한 함수 시그니처, 파라미터 타입, 반환 형태가 필요할 때 참고합니다.
 
+<br/>
+
 ## 언제 이 문서를 읽어야 하나
 
 아래 상황이라면 이 문서를 먼저 보면 됩니다.
@@ -13,6 +15,8 @@ EN [[Host Adapters Reference]]
 
 아직 단계별 통합 순서가 필요하다면 [[Next.js에서 chaeditor 붙이기]] 부터 보는 편이 더 좋습니다.
 
+<br/>
+
 ## 이 문서를 읽으면 얻을 수 있는 것
 
 이 문서를 읽고 나면 아래를 이해할 수 있습니다.
@@ -21,6 +25,8 @@ EN [[Host Adapters Reference]]
 - adapter 계약에서 공통으로 쓰는 타입
 - 각 adapter의 올바른 입력과 출력 형태
 - 특정 adapter가 없을 때 패키지가 어떤 fallback 동작을 하는지
+
+<br/>
 
 ## 두 가지 adapter 형태
 
@@ -50,6 +56,8 @@ type MarkdownEditorHostAdapters = MarkdownRendererHostAdapters & {
 };
 ```
 
+<br/>
+
 ## 공통 타입
 
 각 adapter 시그니처를 읽기 전에, 아래 공통 타입을 먼저 보면 이해가 쉬워집니다.
@@ -73,6 +81,8 @@ type LinkEmbedData = {
 
 type PreviewImageSource = string | { src: string };
 ```
+
+<br/>
 
 ## Adapter 시그니처
 
@@ -236,6 +246,8 @@ type MarkdownImageViewerLabels = {
 
 **생략하면:** 패키지 기본 라벨이 사용됩니다.
 
+<br/>
+
 ## 자주 막히는 지점
 
 ### SDK 응답을 그대로 반환하는 경우
@@ -253,8 +265,3 @@ adapter는 스토리지 SDK나 API 응답 원문이 아니라, 패키지가 기�
 `MarkdownEditorHostAdapters`는 `MarkdownRendererHostAdapters`를 확장합니다.
 같은 앱에서 두 surface를 함께 쓴다면 공통 adapter를 먼저 정의하고 editor 전용 adapter를 추가하는 방식이 더 깔끔합니다.
 
-## 함께 보면 좋은 문서
-
-- [[Next.js에서 chaeditor 붙이기]]
-- [[무엇을 어디서 import하면 되나]]
-- [[복잡한 표면과 host 소유권 판단하기]]

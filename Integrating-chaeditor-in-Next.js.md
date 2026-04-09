@@ -3,6 +3,8 @@ KO [[Next.js에서 chaeditor 붙이기]]
 This guide is for people integrating `chaeditor` into a Next.js App Router project for the first time.
 It is written as a practical walkthrough so you can create the right files, wire the right routes, and know what to verify before release.
 
+<br/>
+
 ## When to read this
 
 Use this guide if:
@@ -11,6 +13,8 @@ Use this guide if:
 - you want to know exactly which files to create
 - uploads and preview fetching still feel ambiguous
 - you want a setup order, not only a contract reference
+
+<br/>
 
 ## What you will get from this page
 
@@ -22,6 +26,8 @@ By the end of this guide, you should have all of the following working:
 - OG or link preview cards showing up when users paste links
 - a clear checklist for what to verify before shipping
 
+<br/>
+
 ## Support summary
 
 - `chaeditor` supports Next.js as a React package
@@ -32,6 +38,8 @@ By the end of this guide, you should have all of the following working:
   - `chaeditor/default-host`
   - `chaeditor/panda-primitives`
   - `chaeditor/styles.css`
+
+<br/>
 
 ## Server and client boundaries
 
@@ -51,6 +59,8 @@ In practice:
 - keep authoring UI inside a client boundary
 - keep upload, href resolution, and preview metadata in your own app layer
 
+<br/>
+
 ## Shortest recommended path
 
 The least confusing setup order is:
@@ -61,6 +71,8 @@ The least confusing setup order is:
 4. add `createDefaultHostAdapters()` only after the editor surface is already mounted
 5. create the expected route files
 6. test image upload, file attachment, and link paste once each
+
+<br/>
 
 ## Basic App Router setup
 
@@ -108,6 +120,8 @@ const EditorClient = () => {
 export default EditorClient;
 ```
 
+<br/>
+
 ## Host adapter ownership
 
 `chaeditor` intentionally separates package-owned UI from host-owned application behavior.
@@ -121,6 +135,8 @@ The host app should own:
 - product-specific image rendering
 
 This keeps the package reusable across different storage, API, and routing stacks.
+
+<br/>
 
 ## Recommended file layout
 
@@ -142,6 +158,8 @@ app/
     link-preview/
       route.ts
 ```
+
+<br/>
 
 ## `createDefaultHostAdapters()` route convention
 
@@ -191,6 +209,8 @@ Typical request and response shapes:
 
 If your app already has different route names, define adapters directly instead of forcing your API shape into the helper convention.
 
+<br/>
+
 ## Common pitfalls
 
 ### Starting with adapters before mounting the editor once
@@ -208,9 +228,3 @@ If your app already has stable API routes, direct adapter wiring may be clearer.
 Storage destination, auth, CDN policy, and persistence all belong to the host app.
 The package should receive final URLs and preview metadata, not host-specific storage policy.
 
-## Related pages
-
-- [[Host Adapters Reference]]
-- [[Choosing import paths]]
-- [[Styling and CSS setup]]
-- [[Release Checklist]]

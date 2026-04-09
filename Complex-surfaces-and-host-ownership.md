@@ -3,6 +3,8 @@ KO [[복잡한 표면과 host 소유권 판단하기]]
 Use this page when the package defaults start to feel substantial enough that your team needs to decide whether to keep them, extend them, or replace them in the host app.
 It focuses on the larger built-in surfaces that are more than a single primitive swap.
 
+<br/>
+
 ## When to read this
 
 Use this page if:
@@ -10,6 +12,8 @@ Use this page if:
 - the default gallery, image viewer, or code block surface feels close but not final
 - your team is deciding whether to keep package UI or move a larger surface into host ownership
 - the change affects routing, analytics, gestures, media actions, or product-specific interaction rules
+
+<br/>
 
 ## What you will get from this page
 
@@ -19,6 +23,8 @@ By the end of this page, you should be able to:
 - identify the signals that justify host ownership
 - separate visual gaps from behavior and integration gaps
 - keep accessibility concerns in view when replacing larger surfaces
+
+<br/>
 
 ## Gallery slider and image viewer modal
 
@@ -40,6 +46,8 @@ By the end of this page, you should be able to:
 - image rendering can already be influenced through host adapters
 - if you replace the full viewer experience, keep the accessibility contract in mind: keyboard navigation, focus containment, zoom controls, and descriptive labels
 
+<br/>
+
 ## Renderer code blocks
 
 ### Keep the package default when
@@ -59,6 +67,8 @@ By the end of this page, you should be able to:
 - code blocks are part of the markdown renderer pipeline rather than a separately mounted public component
 - replacing them usually means working through renderer overrides or renderer-level structure changes, not only changing one leaf component
 
+<br/>
+
 ## How to decide
 
 Ask these questions first:
@@ -69,6 +79,8 @@ Ask these questions first:
 
 If the answer is mostly visual, keep the package default longer.
 If the answer changes product behavior or integration boundaries, host ownership becomes more reasonable.
+
+<br/>
 
 ## Common pitfalls
 
@@ -87,8 +99,3 @@ Those contracts do not disappear just because the shell changes.
 Code blocks belong to the markdown rendering pipeline.
 Major changes usually need renderer-level decisions, not only a leaf component swap.
 
-## Related pages
-
-- [[Host Adapters Reference]]
-- [[Replacing default UI primitives]]
-- [[Integrating chaeditor in Next.js]]
