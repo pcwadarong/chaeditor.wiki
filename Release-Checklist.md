@@ -1,6 +1,7 @@
 [[릴리즈 전 체크리스트]]
 
 Use this checklist when a change affects how consumers install, import, style, or render the package.
+It is intended for release-sensitive changes rather than routine feature verification.
 
 ## Run these first
 
@@ -62,6 +63,6 @@ Confirm that:
 
 ## Related docs
 
-- [CSS Setup](./css-setup.md)
-- [Package Surface and Import Matrix](./package-surface-and-import-matrix.md)
-- [Next.js Integration](./nextjs-integration.md)
+- [[Integrating chaeditor in Next.js]]
+- [[Styling and CSS setup]]
+- [[Choosing import paths]]
