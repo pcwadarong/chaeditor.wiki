@@ -1,7 +1,3 @@
-# chaeditor Wiki
-
-<br/>
-
 ## English
 
 This wiki collects the practical developer documentation for integrating `chaeditor` into a real application.
