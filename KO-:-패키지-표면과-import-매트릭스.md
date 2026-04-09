@@ -21,7 +21,8 @@ npm install react react-dom chaeditor
 | `chaeditor/core` | 순수 유틸과 공개 계약 | markdown 유틸, theme vars, 서버 안전 로직 | 필수에 가까움 |
 | `chaeditor/default-host` | 번들된 기본 upload adapter | 빠른 시작, 데모 | 선택 |
 | `chaeditor/panda-primitives` | 번들된 Panda primitive shell | 기본 primitive를 재사용하거나 감쌀 때 | 선택 |
-| `chaeditor/styles.css` | 번들된 스타일과 theme token | 패키지 기본 스타일 사용 시 | 보통 사용 |
+| `chaeditor/styles.css` | 번들된 스타일, theme token, KaTeX 스타일, KaTeX 폰트 | 가장 안전한 기본 스타일 경로 | 선택 |
+| `chaeditor/styles-lite.css` | KaTeX 런타임 스타일이 빠진 번들 스타일과 theme token | host가 KaTeX CSS를 관리하거나 math를 렌더링하지 않을 때 | 선택 |
 
 ## 권장 조합
 
