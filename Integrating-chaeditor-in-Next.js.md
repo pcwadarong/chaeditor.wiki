@@ -11,7 +11,7 @@ Use this guide if:
 
 - you are integrating `MarkdownEditor` or `MarkdownRenderer` into a Next.js App Router app for the first time
 - you want to know exactly which files to create
-- uploads and preview fetching still feel ambiguous
+- upload and preview route setup are still unclear
 - you want a setup order, not only a contract reference
 
 <br/>
@@ -32,7 +32,7 @@ By the end of this guide, you should have all of the following working:
 
 - `chaeditor` supports Next.js as a React package
 - there is no separate Next-specific package
-- you install `chaeditor` once and consume the same published subpaths:
+- install `chaeditor` once and import from the same subpaths:
   - `chaeditor/react`
   - `chaeditor/core`
   - `chaeditor/default-host`
@@ -207,7 +207,7 @@ Typical request and response shapes:
 | `app/api/videos/route.ts`       | `POST` | `multipart/form-data` with `file`, `contentType`              | `{ url }`                                               |
 | `app/api/link-preview/route.ts` | `GET`  | `?url=...`                                                    | `{ title, description, siteName, image, favicon, url }` |
 
-If your app already has different route names, define adapters directly instead of forcing your API shape into the helper convention.
+If your app already has different route names, wire adapters directly — don't reshape your API to match the helper convention.
 
 <br/>
 

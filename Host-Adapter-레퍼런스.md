@@ -13,7 +13,7 @@ EN [[Host Adapters Reference]]
 - API route나 client adapter 레이어를 구현하면서 payload shape를 맞춰야 하는 경우
 - editor와 renderer에서 어떤 adapter를 공유할 수 있는지 검토하는 경우
 
-아직 단계별 통합 순서가 필요하다면 [[Next.js에서 chaeditor 붙이기]] 부터 보는 편이 더 좋습니다.
+아직 단계별 통합 순서가 필요하다면 [[Next.js에서 chaeditor 붙이기]]부터 보는 편이 더 좋습니다.
 
 <br/>
 
@@ -162,7 +162,7 @@ type FetchLinkPreviewMeta = (
 ) => Promise<LinkEmbedData | null>;
 ```
 
-일반적인 구현 흐름은 아래와 같습니다.
+구현 흐름은 보통 아래와 같습니다.
 
 1. editor에서 전달한 URL을 받습니다.
 2. 클라이언트에서 직접 외부 OG endpoint를 호출하지 말고, 서버 route를 통해 proxy 합니다.

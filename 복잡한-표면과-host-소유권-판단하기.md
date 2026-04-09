@@ -1,7 +1,7 @@
 EN [[Complex surfaces and host ownership]]
 
-이 문서는 패키지 기본 UI가 어느 정도 완성된 표면으로 느껴질 때, 그것을 그대로 둘지, 확장할지, host 앱이 직접 소유할지를 판단하기 위한 가이드입니다.
-단일 primitive 교체보다 범위가 큰 surface를 중심으로 설명합니다.
+패키지 기본 UI가 거의 맞지만 완전히 맞지는 않을 때, 그대로 둘지 host 앱이 소유할지 판단하기 위한 가이드입니다.
+단일 primitive 교체보다 범위가 큰 surface를 다룹니다.
 
 <br/>
 
@@ -87,7 +87,7 @@ EN [[Complex surfaces and host ownership]]
 ### 스타일 차이만으로 큰 surface를 전부 교체하는 경우
 
 차이가 주로 시각적이라면 theme variable, primitive 교체, 이미지 adapter 정도로 충분할 수 있습니다.
-행동 경계가 바뀌는 경우에만 전체 host 소유를 검토하는 편이 좋습니다.
+동작 방식이나 통합 구조가 달라지는 경우에만 host 소유를 검토하는 편이 좋습니다.
 
 ### viewer를 교체하면서 접근성 계약을 놓치는 경우
 

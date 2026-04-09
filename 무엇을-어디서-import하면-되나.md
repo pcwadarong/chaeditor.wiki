@@ -10,7 +10,7 @@ EN [[Choosing import paths]]
 아래 상황이라면 이 문서부터 보는 편이 좋습니다.
 
 - 앱에 어떤 subpath를 가져와야 할지 아직 결정하지 못한 경우
-- 팀에 패키지 표면을 설명하기 전에 큰 그림을 먼저 정리해야 하는 경우
+- 팀에 패키지 구조를 설명하기 전에 큰 그림을 먼저 정리해야 하는 경우
 - 특정 helper가 `react`, `core`, `default-host`, CSS entrypoint 중 어디에 속하는지 확인해야 하는 경우
 
 <br/>
@@ -118,7 +118,7 @@ import "katex/dist/katex.min.css";
 
 ## Tree-shaking 기준
 
-선택적 사용은 아래 기준으로 동작합니다.
+선택적 사용은 아래 두 가지 방식으로 이루어집니다.
 
 - subpath import
 - bundler tree-shaking

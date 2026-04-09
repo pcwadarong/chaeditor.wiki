@@ -1,6 +1,6 @@
 KO [[Host Adapter 레퍼런스]]
 
-This page is the TypeScript-first reference for all adapters in `chaeditor`.
+This page is the TypeScript contract reference for all adapters in `chaeditor`.
 Read it when you need the exact function signature, parameter types, or return shape of a specific adapter.
 
 <br/>
@@ -30,7 +30,7 @@ By the end of this page, you should be able to:
 
 ## Two adapter shapes
 
-The package exposes two adapter types depending on which surface you are wiring:
+The package has two adapter shapes, one per component surface:
 
 | Type                           | Used by                                      |
 | ------------------------------ | -------------------------------------------- |
@@ -60,7 +60,7 @@ type MarkdownEditorHostAdapters = MarkdownRendererHostAdapters & {
 
 ## Supporting types
 
-Before reading each adapter signature, note the shared types they depend on:
+Several adapters share these common types:
 
 ```ts
 type EditorContentType = "article" | "project" | "resume";

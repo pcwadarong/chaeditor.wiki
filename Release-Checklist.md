@@ -21,7 +21,7 @@ Use this page if:
 By the end of this page, you should have:
 
 - a baseline command sequence for release-sensitive changes
-- a higher-confidence smoke path using a packed tarball
+- a stronger smoke test using a real packed tarball
 - a visual checklist for renderer, assets, and embed flows
 - a structural checklist for exports, docs, and packaged files
 
@@ -108,5 +108,5 @@ Otherwise the package surface and the docs drift apart quickly.
 ### Treating visual checks as optional for CSS or asset changes
 
 Styles, fonts, icons, and preview cards can all regress while build commands still pass.
-For those changes, a quick visual pass is still part of the release contract.
+For those changes, a quick visual check is still worth doing.
 

@@ -10,7 +10,7 @@ Read it when you need a package-level map before choosing a framework-specific g
 Use this page if:
 
 - you are deciding which published subpaths your app actually needs
-- you need to explain the package surface to another engineer before implementation starts
+- you need to walk another engineer through the package structure before implementation starts
 - you want to confirm whether a helper belongs to `react`, `core`, `default-host`, or a CSS entrypoint
 
 <br/>

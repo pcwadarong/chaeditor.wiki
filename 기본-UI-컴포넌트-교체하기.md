@@ -1,7 +1,7 @@
 EN [[Replacing default UI primitives]]
 
-이 문서는 theme variable 조정만으로는 부족하고, `chaeditor`가 실제로 렌더링하는 UI shell을 앱 디자인 시스템 컴포넌트로 교체해야 할 때 참고하는 가이드입니다.
-`primitiveRegistry`를 사용해 host 소유 primitive를 editor surface에 연결하는 방법을 중심으로 설명합니다.
+theme 값 조정만으로는 부족하고, `chaeditor`의 UI shell을 앱 디자인 시스템 컴포넌트로 교체해야 할 때 참고하는 가이드입니다.
+`primitiveRegistry`로 host 컴포넌트를 에디터에 연결하는 방법을 중심으로 설명합니다.
 
 <br/>
 

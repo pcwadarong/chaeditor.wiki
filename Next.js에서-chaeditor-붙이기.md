@@ -206,7 +206,7 @@ export default EditorClient;
 | `app/api/videos/route.ts`       | `POST` | `multipart/form-data` 안의 `file`, `contentType`              | `{ url }`                                               |
 | `app/api/link-preview/route.ts` | `GET`  | `?url=...` query string                                       | `{ title, description, siteName, image, favicon, url }` |
 
-앱에 이미 다른 route 이름이 있다면 helper 규칙에 맞추기보다 adapter를 직접 정의하는 편이 더 적절할 수 있습니다.
+앱에 이미 다른 route 이름이 있다면, helper 관례에 API를 맞추기보다 adapter를 직접 정의하는 쪽이 더 자연스럽습니다.
 
 <br/>
 
