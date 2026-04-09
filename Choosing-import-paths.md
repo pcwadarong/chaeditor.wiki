@@ -1,4 +1,4 @@
-[[패키지 표면과 import 매트릭스]]
+[[무엇을 어디서 import하면 되나]]
 
 This page explains what each published entrypoint is for and when to import it.
 
