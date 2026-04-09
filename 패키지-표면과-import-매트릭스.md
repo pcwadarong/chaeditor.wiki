@@ -1,4 +1,4 @@
-[English](../package-surface-and-import-matrix.md) | 한국어
+[[Package Surface and Import Matrix]]
 
 이 문서는 publish된 각 entrypoint가 무엇을 위한 것인지, 언제 import해야 하는지 정리합니다.
 
