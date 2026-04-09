@@ -12,6 +12,7 @@ npm install react react-dom chaeditor
 ```
 
 Then import only the entrypoints you need.
+For application code, prefer `chaeditor/react` and `chaeditor/core` over the root `chaeditor` entrypoint.
 
 ## Entry points
 
@@ -19,10 +20,34 @@ Then import only the entrypoints you need.
 | --- | --- | --- | --- |
 | `chaeditor/react` | React components and registries | editor, renderer, toolbar integration | no |
 | `chaeditor/core` | pure helpers and public contracts | markdown utilities, theme vars, server-safe logic | no |
-| `chaeditor/default-host` | bundled upload adapter implementations | quick start or demos | yes |
+| `chaeditor/default-host` | bundled upload adapters plus optional host-adapter helpers such as `createDefaultHostAdapters()` | quick start, demos, or route-convention wiring | yes |
 | `chaeditor/panda-primitives` | bundled Panda primitive shells | reuse or wrap package default primitives | yes |
 | `chaeditor/styles.css` | bundled styles, theme tokens, KaTeX styles, and KaTeX fonts | safest default styling path | yes |
 | `chaeditor/styles-lite.css` | bundled styles and theme tokens without KaTeX runtime styles | lighter styling path when the host owns KaTeX CSS or does not render math | yes |
+
+## CSS entrypoints
+
+### `chaeditor/styles.css`
+
+Use this when:
+
+- you want the package defaults to work without extra setup
+- you render math
+- you do not want to manage KaTeX CSS and fonts separately
+
+### `chaeditor/styles-lite.css`
+
+Use this when:
+
+- your app does not render math
+- your app already imports `katex/dist/katex.min.css`
+- you intentionally want the lighter CSS bundle
+
+If you use `chaeditor/styles-lite.css` and render math, also import:
+
+```tsx
+import 'katex/dist/katex.min.css';
+```
 
 ## Recommended combinations
 
@@ -30,6 +55,12 @@ Then import only the entrypoints you need.
 
 - `chaeditor/react`
 - `chaeditor/styles.css`
+
+### Basic editor with lighter CSS
+
+- `chaeditor/react`
+- `chaeditor/styles-lite.css`
+- `katex/dist/katex.min.css` when math is rendered
 
 ### Renderer only
 
@@ -61,6 +92,7 @@ Selective usage is based on:
 - bundler tree-shaking
 
 It is not based on installing multiple npm packages.
+The root `chaeditor` import is kept for compatibility, but it is not the path to recommend in examples or app code.
 
 ## Import examples
 
@@ -79,7 +111,9 @@ import { createChaeditorThemeVars, parseRichMarkdownSegments } from 'chaeditor/c
 ### Default host adapters
 
 ```ts
-import { uploadEditorFile, uploadEditorImage, uploadEditorVideo } from 'chaeditor/default-host';
+import { createDefaultHostAdapters } from 'chaeditor/default-host';
+
+const adapters = createDefaultHostAdapters();
 ```
 
 ### Panda primitives
