@@ -7,6 +7,7 @@
 - [[Choosing import paths]]
 - [[Release Checklist]]
 - [[Internal structure and folder ownership]]
+- [[Complex surfaces and host ownership]]
 
 ## KO
 - [[Next.js에서 chaeditor 붙이기]]
