@@ -1,4 +1,4 @@
-[[Primitive Shell Replacement]]
+[[Replacing default UI primitives]]
 
 이 문서는 theme variable만으로는 부족하고, `chaeditor`가 실제로 렌더링하는 UI shell 자체를 앱 디자인 시스템 컴포넌트로 바꿔야 할 때 보는 가이드입니다.
 
