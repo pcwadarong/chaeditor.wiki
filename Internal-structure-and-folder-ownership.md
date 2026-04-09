@@ -3,18 +3,35 @@
 This page describes the current folder structure and ownership boundaries in `chaeditor`.
 Use it when you need to decide where a change belongs before editing internal code.
 
+## When to read this
+
+Use this page if:
+
+- you are about to change internal package code and need to choose the right layer first
+- a change could fit in `core`, `entities`, `features`, or `shared` and you want a placement rule
+- you are reviewing architecture drift or package-surface boundaries
+
+## What you will get from this page
+
+By the end of this page, you should be able to:
+
+- explain what each top-level package area owns
+- place a change in the right slice with less guesswork
+- distinguish public package surfaces from internal composition layers
+- avoid moving product-specific logic into shared or public optional surfaces
+
 ## Top-level package structure
 
-| Path | Responsibility |
-| --- | --- |
-| `src/core` | public logic-only surface |
-| `src/react` | public React component surface |
-| `src/default-host` | opt-in default host adapters |
-| `src/panda-primitives` | opt-in bundled Panda primitive implementation |
-| `src/entities/editor-core` | editor contracts, helpers, and host interfaces |
-| `src/features/edit-markdown` | markdown authoring features and helper UI |
-| `src/widgets/editor` | assembled editor surface |
-| `src/shared` | shared UI, markdown rendering internals, config, and utilities |
+| Path                         | Responsibility                                                 |
+| ---------------------------- | -------------------------------------------------------------- |
+| `src/core`                   | public logic-only surface                                      |
+| `src/react`                  | public React component surface                                 |
+| `src/default-host`           | optional packaged host helpers                                 |
+| `src/panda-primitives`       | optional bundled Panda primitive implementation                |
+| `src/entities/editor-core`   | editor contracts, helpers, and host interfaces                 |
+| `src/features/edit-markdown` | markdown authoring features and helper UI                      |
+| `src/widgets/editor`         | assembled editor surface                                       |
+| `src/shared`                 | shared UI, markdown rendering internals, config, and utilities |
 
 ## Ownership by area
 
@@ -27,17 +44,17 @@ Use this area for:
 - theme contract helpers
 - host interface types
 
-This should stay usable without React UI.
+This area should stay usable without React UI.
 
 ### `src/react`
 
 Use this area for:
 
 - public React-facing entrypoints
-- editor, toolbar, renderer exports
+- editor, toolbar, and renderer exports
 - primitive registry exports
 
-This is the main package surface most app consumers import from.
+This is the main package surface most applications import from.
 
 ### `src/default-host`
 
@@ -64,7 +81,7 @@ Use this area for:
 - editor data contracts
 - markdown transformations
 - host adapter interfaces
-- theme variable contract
+- theme variable contracts
 
 This is the stable logic core behind the public package surface.
 
@@ -103,7 +120,29 @@ When deciding where a change belongs:
 
 - put pure contracts and helpers in `core` or `entities/editor-core`
 - put React integration points in `react`
-- put opt-in packaged adapters in `default-host`
+- put optional packaged helpers in `default-host`
 - put authoring behavior in `features/edit-markdown`
 - put final composition in `widgets/editor`
 - put reusable building blocks in `shared`
+
+## Common pitfalls
+
+### Moving product-specific policy into `shared`
+
+`shared` should hold generic building blocks, not product-specific business naming or app policy.
+If a behavior belongs only to the editor domain, keep it closer to that domain.
+
+### Treating `default-host` as an app integration layer
+
+`default-host` is an optional packaged helper surface.
+It should not absorb application-specific API behavior.
+
+### Putting composition logic into low-level contract areas
+
+If a change assembles multiple editor surfaces into a product-ready shell, it usually belongs closer to `widgets/editor` than `core`.
+
+## Related pages
+
+- [[Choosing import paths]]
+- [[Integrating chaeditor in Next.js]]
+- [[Release Checklist]]

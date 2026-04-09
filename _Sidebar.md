@@ -1,19 +1,33 @@
-[[HOME]]
+[[Home]]
 
 ## EN
+
+### Setup
+
 - [[Integrating chaeditor in Next.js]]
 - [[Styling and CSS setup]]
-- [[Replacing default UI primitives]]
 - [[Choosing import paths]]
+
+### Reference
+
 - [[Host Adapters Reference]]
+- [[Replacing default UI primitives]]
+- [[Complex surfaces and host ownership]]
 - [[Release Checklist]]
 - [[Internal structure and folder ownership]]
 
 ## KO
+
+### 설정
+
 - [[Next.js에서 chaeditor 붙이기]]
 - [[스타일 붙이기]]
-- [[기본 UI 컴포넌트 교체하기]]
 - [[무엇을 어디서 import하면 되나]]
+
+### 레퍼런스
+
 - [[Host Adapter 레퍼런스]]
+- [[기본 UI 컴포넌트 교체하기]]
+- [[복잡한 표면과 host 소유권 판단하기]]
 - [[릴리즈 전 체크리스트]]
 - [[내부 구조와 폴더 역할]]

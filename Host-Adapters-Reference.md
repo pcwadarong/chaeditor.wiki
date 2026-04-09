@@ -1,20 +1,35 @@
 KO [[Host Adapter 레퍼런스]]
 
 This page is the TypeScript-first reference for all adapters in `chaeditor`.
-Read it when you need the exact function signature, parameter types, or the return shape of a specific adapter.
+Read it when you need the exact function signature, parameter types, or return shape of a specific adapter.
 
-For guidance on which adapters to wire first, see `Introduction / Host Adapters` in Storybook or the [Next.js integration guide](./nextjs-integration.md).
+## When to read this
 
-<br/>
+Use this page if:
+
+- you already know that your app needs host adapters and now need the exact contract
+- you are implementing API routes or a client adapter layer and need the payload shape
+- you are reviewing an integration and want to confirm which adapters belong to the editor, renderer, or both
+
+If you still need a step-by-step setup order, start with [[Integrating chaeditor in Next.js]].
+
+## What you will get from this page
+
+By the end of this page, you should be able to:
+
+- distinguish renderer adapters from editor adapters
+- identify the shared types used across adapter contracts
+- implement each adapter with the correct input and output shape
+- understand what the package falls back to when an adapter is omitted
 
 ## Two adapter shapes
 
 The package exposes two adapter types depending on which surface you are wiring:
 
-| Type | Used by |
-| --- | --- |
+| Type                           | Used by                                      |
+| ------------------------------ | -------------------------------------------- |
 | `MarkdownRendererHostAdapters` | `MarkdownRenderer` and any read-only surface |
-| `MarkdownEditorHostAdapters` | `MarkdownEditor`, toolbar, and embed modals |
+| `MarkdownEditorHostAdapters`   | `MarkdownEditor`, toolbar, and embed modals  |
 
 `MarkdownEditorHostAdapters` extends `MarkdownRendererHostAdapters`, so every renderer adapter is also valid in the editor.
 
@@ -35,16 +50,14 @@ type MarkdownEditorHostAdapters = MarkdownRendererHostAdapters & {
 };
 ```
 
----
-
 ## Supporting types
 
-Before reading each adapter's signature, note the shared types they depend on:
+Before reading each adapter signature, note the shared types they depend on:
 
 ```ts
-type EditorContentType = 'article' | 'project' | 'resume';
+type EditorContentType = "article" | "project" | "resume";
 
-type EditorImageUploadKind = 'content' | 'thumbnail';
+type EditorImageUploadKind = "content" | "thumbnail";
 
 type EditorAttachment = {
   contentType: string;
@@ -60,8 +73,6 @@ type LinkEmbedData = {
 
 type PreviewImageSource = string | { src: string };
 ```
-
----
 
 ## Adapter signatures
 
@@ -83,8 +94,6 @@ type UploadEditorImage = (payload: {
 
 **If omitted:** Image upload UI can still render, but inserting a file-backed image requires a host implementation.
 
----
-
 ### `uploadFile`
 
 Uploads an attachment file and returns the attachment metadata the editor embeds into markdown.
@@ -101,15 +110,13 @@ type UploadEditorFile = (payload: {
 ```ts
 type EditorAttachment = {
   contentType: string; // MIME type
-  fileName: string;    // Display name embedded in markdown
-  fileSize: number;    // Byte count
-  url: string;         // Final public URL
+  fileName: string; // Display name embedded in markdown
+  fileSize: number; // Byte count
+  url: string; // Final public URL
 };
 ```
 
 **If omitted:** Attachment UI can still appear, but upload-specific actions should stay disabled.
-
----
 
 ### `uploadVideo`
 
@@ -130,11 +137,9 @@ type UploadEditorVideo = (payload: {
 
 **If omitted:** Video helpers fall back to URL-only insertion flows.
 
----
-
 ### `fetchLinkPreviewMeta`
 
-Fetches OG/metadata for a pasted URL so the editor can render a rich link preview card.
+Fetches OG or metadata for a pasted URL so the editor can render a rich link preview card.
 
 ```ts
 type FetchLinkPreviewMeta = (
@@ -143,15 +148,13 @@ type FetchLinkPreviewMeta = (
 ) => Promise<LinkEmbedData | null>;
 ```
 
-This function is called when a user pastes a URL that the editor tries to embed as a preview card. Your implementation should:
+Your implementation should:
 
-1. Receive the URL from the editor.
-2. Proxy the request to a server-side route (never call a third-party OG endpoint directly from the client).
-3. Return `null` if the URL cannot be previewed or the request is aborted.
+1. receive the URL from the editor
+2. proxy the request through your own server route rather than calling third-party OG endpoints directly from the client
+3. return `null` if the URL cannot be previewed or the request is aborted
 
 **If omitted:** Link preview components fall back to plain link rendering.
-
----
 
 ### `resolveAttachmentHref`
 
@@ -164,13 +167,10 @@ type ResolveAttachmentHref = (payload: {
 }) => string | null;
 ```
 
-**When you need this:** If your app stores attachment URLs as relative paths, signed token paths, or logical identifiers rather than final public URLs, use this adapter to resolve them at render time.
-
+Use this when your app stores attachment URLs as relative paths, signed token paths, or logical identifiers rather than final public URLs.
 Return `null` to suppress the link entirely.
 
 **If omitted:** The renderer uses the original `href` from markdown as-is.
-
----
 
 ### `renderImage`
 
@@ -188,12 +188,13 @@ type HostImageRenderProps = {
 type HostImageRenderer = (props: HostImageRenderProps) => React.ReactNode;
 ```
 
-**`fill`** — `true` when the image is expected to fill an absolutely-positioned frame (for example, inside a gallery card). When `fill` is `true` and you use Next.js `<Image>`, pass `fill` to it directly. Without `fill`, use `width` and `height` inferred from the image or layout.
+**`fill`** — `true` when the image is expected to fill an absolutely positioned frame, for example inside a gallery card.
+If you use Next.js `<Image>`, pass `fill` through directly in that case.
 
-**`src`** — Either a plain `string` URL or an object with a `.src` string property. Normalize it before passing to Next.js `<Image>`:
+**`src`** — Either a plain `string` URL or an object with a `.src` string property.
+Normalize it before passing to a framework-specific image component.
 
 ```tsx
-// Next.js example
 const adapters = {
   renderImage: ({ alt, className, fill, sizes, src }) => (
     <Image
@@ -201,7 +202,7 @@ const adapters = {
       className={className}
       fill={fill}
       sizes={sizes}
-      src={typeof src === 'string' ? src : src.src}
+      src={typeof src === "string" ? src : src.src}
     />
   ),
 };
@@ -209,45 +210,47 @@ const adapters = {
 
 **If omitted:** The package uses a default `<img>`-based renderer.
 
----
-
 ### `imageViewerLabels`
 
-Provides localized or custom ARIA labels for the built-in image viewer modal.
+Provides localized or custom labels for the built-in image viewer modal.
 
 ```ts
 type MarkdownImageViewerLabels = {
   actionBarAriaLabel: string;
-  closeAriaLabel: string;
-  fitToScreenAriaLabel: string;
-  imageViewerAriaLabel?: string;
-  locateSourceAriaLabel: string;
-  nextAriaLabel: string;
-  openAriaLabel: string;
-  previousAriaLabel: string;
-  selectForFrameAriaLabel: string;
-  selectForFrameLabel: string;
-  thumbnailListAriaLabel: string;
-  zoomInAriaLabel: string;
-  zoomOutAriaLabel: string;
+  closeButtonLabel: string;
+  dialogLabel: string;
+  nextButtonLabel: string;
+  previousButtonLabel: string;
+  slidePositionText: (index: number, total: number) => string;
+  thumbnailNavigationLabel: string;
+  zoomInButtonLabel: string;
+  zoomOutButtonLabel: string;
 };
 ```
 
-The `adapters` prop accepts `Partial<MarkdownImageViewerLabels>`, so you only need to provide the labels you want to override.
+Use this when the built-in viewer stays in place but the copy must match your product language or accessibility policy.
 
-**If omitted:** The package uses built-in English labels.
+**If omitted:** The package uses default labels.
 
----
+## Common pitfalls
 
-## Quick integration checklist
+### Returning framework-specific data instead of the contract shape
 
-Wire these adapters in this order for a complete first integration:
+Adapters should return the package contract, not a raw SDK response.
+Convert storage or API payloads before returning them to the editor or renderer.
 
-1. `uploadImage` — so image upload produces a real hosted URL
-2. `resolveAttachmentHref` — so attachment links follow host routing rules
-3. `fetchLinkPreviewMeta` — so link embeds show OG previews instead of plain links
-4. `uploadFile` — so attachment upload produces real metadata
-5. `uploadVideo` — if the editor surface needs file-backed video upload
-6. `renderImage` — if your app relies on a framework image primitive elsewhere and needs consistency
+### Calling third-party OG endpoints directly from the client
 
-`imageViewerLabels` is optional and only needed when localizing the image viewer UI.
+`fetchLinkPreviewMeta` should typically go through your own server route.
+This keeps tokens, rate limiting, and error handling under host control.
+
+### Treating renderer and editor adapters as separate systems
+
+`MarkdownEditorHostAdapters` extends `MarkdownRendererHostAdapters`.
+If the same app uses both surfaces, define shared adapters once and add editor-only adapters on top.
+
+## Related pages
+
+- [[Integrating chaeditor in Next.js]]
+- [[Choosing import paths]]
+- [[Complex surfaces and host ownership]]

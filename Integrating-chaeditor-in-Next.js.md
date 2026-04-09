@@ -3,6 +3,17 @@ KO [[Next.js에서 chaeditor 붙이기]]
 This guide is for people integrating `chaeditor` into a Next.js App Router project for the first time.
 It is written as a practical walkthrough so you can create the right files, wire the right routes, and know what to verify before release.
 
+## When to read this
+
+Use this guide if:
+
+- you are integrating `MarkdownEditor` or `MarkdownRenderer` into a Next.js App Router app for the first time
+- you want to know exactly which files to create
+- uploads and preview fetching still feel ambiguous
+- you want a setup order, not only a contract reference
+
+## What you will get from this page
+
 By the end of this guide, you should have all of the following working:
 
 - `MarkdownRenderer` rendering safely on the server
@@ -11,20 +22,11 @@ By the end of this guide, you should have all of the following working:
 - OG or link preview cards showing up when users paste links
 - a clear checklist for what to verify before shipping
 
-## When to read this first
-
-Use this guide if:
-
-- you are trying `createDefaultHostAdapters()` for the first time
-- you want to know exactly which files to create
-- uploads and preview fetching still feel ambiguous
-- you want a step-by-step setup, not only API reference
-
 ## Support summary
 
-- `chaeditor` supports Next.js as a React package.
-- There is no separate Next-specific package.
-- You install `chaeditor` once and consume the same published subpaths:
+- `chaeditor` supports Next.js as a React package
+- there is no separate Next-specific package
+- you install `chaeditor` once and consume the same published subpaths:
   - `chaeditor/react`
   - `chaeditor/core`
   - `chaeditor/default-host`
@@ -35,13 +37,13 @@ Use this guide if:
 
 Use the package with the following rule:
 
-| Surface | Next.js usage |
-| --- | --- |
-| `MarkdownRenderer` | server-friendly |
-| `MarkdownEditor` | client component |
-| `MarkdownToolbar` | client component |
-| `chaeditor/core` | safe for shared logic and server-side helpers |
-| embed helpers, modals, popovers | client component |
+| Surface                             | Next.js usage                                 |
+| ----------------------------------- | --------------------------------------------- |
+| `MarkdownRenderer`                  | server-friendly                               |
+| `MarkdownEditor`                    | client component                              |
+| `MarkdownToolbar`                   | client component                              |
+| `chaeditor/core`                    | safe for shared logic and server-side helpers |
+| embed helpers, modals, and popovers | client component                              |
 
 In practice:
 
@@ -49,37 +51,31 @@ In practice:
 - keep authoring UI inside a client boundary
 - keep upload, href resolution, and preview metadata in your own app layer
 
-For a first integration, the mental model is simple:
-
-- editor UI lives in a client component
-- uploads and preview fetching live in app routes
-- the renderer can safely run on the server
-
 ## Shortest recommended path
 
 The least confusing setup order is:
 
-1. Import the global CSS entry first.
-2. Mount `MarkdownRenderer` and `MarkdownEditor` once each.
-3. Confirm typing and basic UI before adding adapters.
-4. Add `createDefaultHostAdapters()`.
-5. Create the four expected route files.
-6. Test image upload, file attachment, and link paste once each.
+1. import the global CSS entry first
+2. mount `MarkdownRenderer` and `MarkdownEditor` once each
+3. confirm typing and basic UI before adding adapters
+4. add `createDefaultHostAdapters()` only after the editor surface is already mounted
+5. create the expected route files
+6. test image upload, file attachment, and link paste once each
 
 ## Basic App Router setup
 
 ### 1. Import the default package styles
 
-Import the bundled styles once from your root layout or another global entry.
+Import the bundled styles once from your root layout or another global entry:
 
 ```tsx
-import 'chaeditor/styles.css';
+import "chaeditor/styles.css";
 ```
 
 ### 2. Use `MarkdownRenderer` in a server component
 
 ```tsx
-import { MarkdownRenderer } from 'chaeditor/react';
+import { MarkdownRenderer } from "chaeditor/react";
 
 type Props = {
   markdown: string;
@@ -95,16 +91,18 @@ export default ArticleBody;
 ### 3. Use `MarkdownEditor` in a client component
 
 ```tsx
-'use client';
+"use client";
 
-import { useState } from 'react';
+import { useState } from "react";
 
-import { MarkdownEditor } from 'chaeditor/react';
+import { MarkdownEditor } from "chaeditor/react";
 
 const EditorClient = () => {
-  const [value, setValue] = useState('');
+  const [value, setValue] = useState("");
 
-  return <MarkdownEditor contentType="article" onChange={setValue} value={value} />;
+  return (
+    <MarkdownEditor contentType="article" onChange={setValue} value={value} />
+  );
 };
 
 export default EditorClient;
@@ -112,9 +110,8 @@ export default EditorClient;
 
 ## Host adapter ownership
 
-`chaeditor` is intentionally opinionated about where host-specific behavior should live.
-
-Keep these outside the package:
+`chaeditor` intentionally separates package-owned UI from host-owned application behavior.
+The host app should own:
 
 - file uploads
 - video uploads
@@ -123,26 +120,11 @@ Keep these outside the package:
 - link preview metadata
 - product-specific image rendering
 
-This keeps the editor package reusable across different storage, API, and routing stacks.
+This keeps the package reusable across different storage, API, and routing stacks.
 
-In practice, that means:
+## Recommended file layout
 
-- `chaeditor` owns the UI and markdown conventions
-- your app owns storage, auth, DB writes, CDN URLs, and preview fetch policy
-
-The editor only needs final public URLs and preview metadata back from your app layer.
-
-## Common integration pattern
-
-Recommended shape in a Next.js app:
-
-1. server route or server action handles upload and persistence
-2. the client editor calls host adapters
-3. the renderer uses host adapters only for rendering or metadata lookup
-
-## File map before you start
-
-If you use `createDefaultHostAdapters()`, a typical first-pass layout looks like this:
+If you start with `createDefaultHostAdapters()`, this is a practical baseline:
 
 ```text
 app/
@@ -161,30 +143,22 @@ app/
       route.ts
 ```
 
-The smallest useful starting set is:
+## `createDefaultHostAdapters()` route convention
 
-- `app/layout.tsx` for the global CSS import
-- `app/article/EditorClient.tsx` for the editor
-- `app/api/link-preview/route.ts` for preview cards
-
-Add the upload routes as soon as you need image, file, or video insertion.
-
-## Route convention with `createDefaultHostAdapters()`
-
-If you want the shortest path, use `createDefaultHostAdapters()` from `chaeditor/default-host`.
+Use `chaeditor/default-host` when you want the shortest path to a working host adapter setup.
 
 ```tsx
-'use client';
+"use client";
 
-import { useState } from 'react';
+import { useState } from "react";
 
-import { createDefaultHostAdapters } from 'chaeditor/default-host';
-import { MarkdownEditor } from 'chaeditor/react';
+import { createDefaultHostAdapters } from "chaeditor/default-host";
+import { MarkdownEditor } from "chaeditor/react";
 
 const adapters = createDefaultHostAdapters();
 
 const EditorClient = () => {
-  const [value, setValue] = useState('');
+  const [value, setValue] = useState("");
 
   return (
     <MarkdownEditor
@@ -199,259 +173,44 @@ const EditorClient = () => {
 export default EditorClient;
 ```
 
-This helper expects these files in your app:
+This helper expects the following files:
 
 - `app/api/attachments/route.ts`
 - `app/api/images/route.ts`
 - `app/api/videos/route.ts`
 - `app/api/link-preview/route.ts`
 
-This helper is useful when you want the editor-side wiring to stay short and keep host-specific behavior inside route handlers.
-If your product already has fixed API paths, it may be cleaner to pass adapters manually instead of forcing your app to match these defaults.
+Typical request and response shapes:
 
-Expected request and response shapes:
+| File                            | Method | Request                                                       | Response JSON                                           |
+| ------------------------------- | ------ | ------------------------------------------------------------- | ------------------------------------------------------- |
+| `app/api/attachments/route.ts`  | `POST` | `multipart/form-data` with `file`, `contentType`              | `{ url, fileName, fileSize, contentType }`              |
+| `app/api/images/route.ts`       | `POST` | `multipart/form-data` with `file`, `contentType`, `imageKind` | `{ url }`                                               |
+| `app/api/videos/route.ts`       | `POST` | `multipart/form-data` with `file`, `contentType`              | `{ url }`                                               |
+| `app/api/link-preview/route.ts` | `GET`  | `?url=...`                                                    | `{ title, description, siteName, image, favicon, url }` |
 
-| File | Method | Request | Response JSON |
-| --- | --- | --- | --- |
-| `app/api/attachments/route.ts` | `POST` | `multipart/form-data` with `file`, `contentType` | `{ url, fileName, fileSize, contentType }` |
-| `app/api/images/route.ts` | `POST` | `multipart/form-data` with `file`, `contentType`, `imageKind` | `{ url }` |
-| `app/api/videos/route.ts` | `POST` | `multipart/form-data` with `file`, `contentType` | `{ url }` |
-| `app/api/link-preview/route.ts` | `GET` | query string `?url=...` | `{ title, description, siteName, image, favicon, url }` |
+If your app already has different route names, define adapters directly instead of forcing your API shape into the helper convention.
 
-If your app already has different route names, either:
+## Common pitfalls
 
-- pass adapters manually instead of using `createDefaultHostAdapters()`
-- or use `createFetchLinkPreviewMeta({ endpoint: '/your-route' })` for preview cards only
+### Starting with adapters before mounting the editor once
 
-## Step 1. Import the global CSS
+This makes it harder to separate package wiring issues from host API issues.
+Mount the editor and renderer first, then add adapters.
 
-The simplest place is usually `app/layout.tsx`.
+### Treating `createDefaultHostAdapters()` as required
 
-```tsx
-import 'chaeditor/styles.css';
+It is a helper, not the package contract itself.
+If your app already has stable API routes, direct adapter wiring may be clearer.
 
-import type { ReactNode } from 'react';
+### Keeping upload policy inside the package layer
 
-type Props = {
-  children: ReactNode;
-};
+Storage destination, auth, CDN policy, and persistence all belong to the host app.
+The package should receive final URLs and preview metadata, not host-specific storage policy.
 
-const RootLayout = ({ children }: Props) => {
-  return (
-    <html lang="en">
-      <body>{children}</body>
-    </html>
-  );
-};
+## Related pages
 
-export default RootLayout;
-```
-
-If your app intentionally owns KaTeX CSS already, you can switch to `styles-lite.css`.
-For a first integration, `styles.css` is the safer default.
-
-## Step 2. Mount the editor before adding adapters
-
-Do not start with uploads and preview routes all at once.
-You want one checkpoint where plain authoring already works, so later failures are easier to isolate.
-
-`app/article/EditorClient.tsx`
-
-```tsx
-'use client';
-
-import { useState } from 'react';
-
-import { MarkdownEditor } from 'chaeditor/react';
-
-const EditorClient = () => {
-  const [value, setValue] = useState('# Hello chaeditor');
-
-  return <MarkdownEditor contentType="article" onChange={setValue} value={value} />;
-};
-
-export default EditorClient;
-```
-
-At this stage, verify:
-
-- the toolbar renders
-- typing updates local state
-- popovers and dialogs are visible and not visually broken
-
-## Step 3. Add adapters
-
-Once basic typing works, wire the host adapters.
-
-`app/article/EditorClient.tsx`
-
-```tsx
-'use client';
-
-import { useState } from 'react';
-
-import { createDefaultHostAdapters } from 'chaeditor/default-host';
-import { MarkdownEditor } from 'chaeditor/react';
-
-const adapters = createDefaultHostAdapters();
-
-const EditorClient = () => {
-  const [value, setValue] = useState('');
-
-  return (
-    <MarkdownEditor
-      adapters={adapters}
-      contentType="article"
-      onChange={setValue}
-      value={value}
-    />
-  );
-};
-
-export default EditorClient;
-```
-
-From this point on, the route files need to exist for the full feature flow to work.
-
-## Concrete file example: `app/api/link-preview/route.ts`
-
-`chaeditor/core` exposes `extractEmbedMetaFromHtml()` so the route can stay small.
-
-```ts
-import { NextRequest, NextResponse } from 'next/server';
-
-import { extractEmbedMetaFromHtml } from 'chaeditor/core';
-
-export const GET = async (request: NextRequest) => {
-  const url = request.nextUrl.searchParams.get('url');
-
-  if (!url) {
-    return NextResponse.json({ error: 'Missing url' }, { status: 400 });
-  }
-
-  const response = await fetch(url, {
-    headers: {
-      'user-agent': 'chaeditor-link-preview/1.0',
-    },
-  });
-
-  if (!response.ok) {
-    return NextResponse.json({ error: 'Link preview request failed' }, { status: 502 });
-  }
-
-  const html = await response.text();
-
-  return NextResponse.json(extractEmbedMetaFromHtml(url, html));
-};
-```
-
-This is the route the editor calls when a user pastes a normal web link and expects a preview card.
-If preview cards do not appear, this is the first file to inspect.
-
-## Concrete file example: `app/api/images/route.ts`
-
-Your app owns storage and persistence. The package only expects a public URL back.
-
-```ts
-import { NextResponse } from 'next/server';
-
-export const POST = async (request: Request) => {
-  const formData = await request.formData();
-  const file = formData.get('file');
-  const contentType = formData.get('contentType');
-  const imageKind = formData.get('imageKind');
-
-  if (!(file instanceof File)) {
-    return NextResponse.json({ error: 'Missing file' }, { status: 400 });
-  }
-
-  // TODO: upload the file to your storage provider here.
-  // contentType and imageKind are available if your storage path depends on them.
-  const publicUrl = `https://cdn.example.com/images/${encodeURIComponent(file.name)}`;
-
-  return NextResponse.json({
-    contentType,
-    imageKind,
-    url: publicUrl,
-  });
-};
-```
-
-Apply the same pattern to:
-
-- `app/api/attachments/route.ts`, returning `{ url, fileName, fileSize, contentType }`
-- `app/api/videos/route.ts`, returning `{ url }`
-
-## Step 4. Implement the upload routes
-
-In practice, the fastest path is to finish the image route first and then copy the same pattern for attachments and videos.
-
-Keep these rules in mind:
-
-- the returned `url` must be a public URL the browser can actually load
-- the editor does not care which storage provider you use
-- DB persistence is optional, but the response JSON is what the editor uses immediately
-
-For attachments, a fuller payload is usually the most useful:
-
-```ts
-return NextResponse.json({
-  contentType: file.type,
-  fileName: file.name,
-  fileSize: file.size,
-  url: publicUrl,
-});
-```
-
-## Step 5. Implement the preview route
-
-The preview route is small, but it matters a lot to perceived polish.
-If pasted links stay blank, the editor feels half-connected even when uploads already work.
-
-The minimum flow is:
-
-- accept `?url=...`
-- fetch that page's HTML
-- run `extractEmbedMetaFromHtml()`
-- return `{ title, description, siteName, image, favicon, url }`
-
-In production, you will usually also want:
-
-- SSRF protection
-- timeouts
-- allowlists or blocklists
-- a stable user-agent
-- caching
-
-## Step 6. Verify the integration is actually complete
-
-Do not stop at “the editor renders.”
-Click through the real user actions once:
-
-- typing updates the editor value
-- uploading an image inserts markdown and a usable image URL
-- attaching a file inserts a download link
-- inserting a video stores a public URL
-- pasting a normal web link shows a preview card
-- if you render math, formulas are styled correctly
-
-Before release, a packed tarball smoke test is still the safer final check.
-That workflow is documented in `CONTRIBUTING.md`.
-
-## Common failure points
-
-- Preview cards do not show
-  - `app/api/link-preview/route.ts` is missing
-  - the route exists but does not return the expected JSON shape
-- Upload succeeds but rendering is broken
-  - the returned `url` is an internal storage URL or otherwise not browser-accessible
-- Math renders incorrectly
-  - the app uses `styles-lite.css` but does not also import `katex/dist/katex.min.css`
-- It works locally but breaks in a consumer app
-  - test the packed tarball, not only `pnpm link`
-  - asset, CSS, font, and export-map issues often appear only after packing
-
-## Notes
-
-- If you already have a design system, use `primitiveRegistry` instead of reusing the bundled Panda primitive shells.
-- If you only need the markdown renderer on the server, you can use `chaeditor/react` plus `chaeditor/styles.css` without adopting the editor surface.
+- [[Host Adapters Reference]]
+- [[Choosing import paths]]
+- [[Styling and CSS setup]]
+- [[Release Checklist]]

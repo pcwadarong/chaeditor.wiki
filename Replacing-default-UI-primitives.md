@@ -3,6 +3,28 @@ KO [[기본 UI 컴포넌트 교체하기]]
 Use this guide when theme variables are not enough and your app needs to replace the actual UI shells rendered by `chaeditor`.
 It focuses on `primitiveRegistry` as the package contract for swapping host-owned primitives into editor surfaces.
 
+## When to read this
+
+Use this page if:
+
+- your product already has its own design-system button, input, popover, modal, or tooltip
+- className hooks are not enough to make the package match the host shell
+- you need a deliberate handoff between package logic and host-owned primitive components
+
+Do not start here if you only need color, font, or token changes.
+Those are usually better handled with `createChaeditorThemeVars()`.
+
+## What you will get from this page
+
+By the end of this page, you should be able to:
+
+- decide whether primitive replacement is actually necessary
+- start with the smallest useful `primitiveRegistry` override
+- understand which package surfaces are affected by each primitive
+- avoid the most common replacement mistakes
+
+## Replaceable primitives
+
 `primitiveRegistry` lets you replace:
 
 - `Button`
@@ -12,34 +34,21 @@ It focuses on `primitiveRegistry` as the package contract for swapping host-owne
 - `Modal`
 - `Tooltip`
 
-## When you need this
-
-Use `primitiveRegistry` when:
-
-- your product already has a design system button, input, modal, or tooltip
-- className hooks are not enough
-- the package visuals need to match host UI shells exactly
-
-Do not start with `primitiveRegistry` if you only need:
-
-- color changes
-- font changes
-- spacing or token changes
-
-Those are better handled with `createChaeditorThemeVars()`.
-
 ## Smallest useful example
 
 You do not need to replace every primitive on day one.
 Start with one shell and expand only if needed.
 
 ```tsx
-import 'chaeditor/styles.css';
+import "chaeditor/styles.css";
 
-import { MarkdownEditor } from 'chaeditor/react';
+import { MarkdownEditor } from "chaeditor/react";
 
-const HostButton = props => (
-  <button {...props} className={`host-button ${props.className ?? ''}`.trim()} />
+const HostButton = (props) => (
+  <button
+    {...props}
+    className={`host-button ${props.className ?? ""}`.trim()}
+  />
 );
 
 const Example = () => (
@@ -54,7 +63,7 @@ const Example = () => (
 );
 ```
 
-This is often enough to validate the replacement pattern before you change modal, tooltip, or popover shells.
+This is usually enough to validate the replacement pattern before you change modal, tooltip, or popover shells.
 
 ## Typical rollout order
 
@@ -66,16 +75,16 @@ Recommended order:
 
 ## What each primitive affects
 
-| Primitive | Usually matters for |
-| --- | --- |
-| `Button` | toolbar buttons, modal actions, picker actions |
-| `Input` | embed forms, URL entry |
-| `Textarea` | editor input shell |
-| `Popover` | toolbar token pickers and small overlays |
-| `Modal` | image and video flows |
-| `Tooltip` | helper affordances and hover hints |
+| Primitive  | Usually matters for                            |
+| ---------- | ---------------------------------------------- |
+| `Button`   | toolbar buttons, modal actions, picker actions |
+| `Input`    | embed forms, URL entry                         |
+| `Textarea` | editor input shell                             |
+| `Popover`  | toolbar token pickers and small overlays       |
+| `Modal`    | image and video flows                          |
+| `Tooltip`  | helper affordances and hover hints             |
 
-## Common mistakes
+## Common pitfalls
 
 ### Replacing everything too early
 
@@ -86,7 +95,7 @@ First confirm the editor works with package primitives, then swap shells one at 
 
 Even with custom shells, the package still expects its core layout and token CSS unless you are fully replacing that layer too.
 
-### Replacing popover or modal shells without matching class hooks
+### Replacing popover or modal shells without keeping class hooks
 
 These shells usually need the package class hooks to preserve layout, positioning, and state styling.
 Wrap the host component, but keep the incoming `className`-style props flowing through.
@@ -104,7 +113,7 @@ Available presets include:
 - styled-components
 - vanilla-extract
 
-## Related docs
+## Related pages
 
 - [[Integrating chaeditor in Next.js]]
 - [[Styling and CSS setup]]
