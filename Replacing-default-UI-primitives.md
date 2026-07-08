@@ -120,7 +120,7 @@ Wrap the host component, but keep the incoming `className`-style props flowing t
 
 Ready-to-adapt templates live in:
 
-- [recipes/host-presets/README.md](../../recipes/host-presets/README.md)
+- [recipes/host-presets/README.md](https://github.com/pcwadarong/chaeditor/blob/main/recipes/host-presets/README.md)
 
 Available presets include:
 

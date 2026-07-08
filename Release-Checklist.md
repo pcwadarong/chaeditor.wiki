@@ -57,7 +57,7 @@ pnpm pack --pack-destination .tmp
 mkdir -p ../chaeditor-consumer-smoke
 cd ../chaeditor-consumer-smoke
 pnpm create vite . --template react-ts
-pnpm add file:../chaeditor/.tmp/chaeditor-0.1.0.tgz
+pnpm add file:../chaeditor/.tmp/chaeditor-*.tgz
 ```
 
 Then import the package exactly as a consumer would:

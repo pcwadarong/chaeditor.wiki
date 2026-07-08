@@ -75,8 +75,12 @@ type EditorAttachment = {
 };
 
 type LinkEmbedData = {
-  // 패키지 내부에서 사용하는 shape입니다.
-  // API 레이어는 이 형태에 맞는 객체를 반환해야 합니다.
+  description: string;
+  favicon: string | null;
+  image: string | null;
+  siteName: string;
+  title: string;
+  url: string;
 };
 
 type PreviewImageSource = string | { src: string };
@@ -147,7 +151,7 @@ type UploadEditorVideo = (payload: {
 업로드 UI의 progress bar와 연결할 때 사용합니다.
 
 **`signal`** — `fetch()`나 업로드 SDK에 그대로 전달해 취소를 지원할 수 있습니다.
-사용자가 업로드를 취소하면 editor가 `signal.abort()`를 호출합니다.
+사용자가 업로드를 취소하면 editor가 연결된 `AbortController`를 abort하여 이 `signal`이 발동합니다.
 
 **생략하면:** 비디오 helper는 URL 삽입 중심 흐름으로 동작합니다.
 
@@ -182,7 +186,7 @@ type ResolveAttachmentHref = (payload: {
 ```
 
 앱이 첨부 URL을 상대 경로, signed token path, 논리 identifier 형태로 저장한다면 이 adapter로 렌더 시점에 최종 URL을 해석할 수 있습니다.
-`null`을 반환하면 링크는 렌더링되지 않습니다.
+`null`을 반환하면 markdown에 저장된 원래 `href`가 그대로 사용됩니다(첨부 카드와 다운로드 버튼은 계속 렌더링됩니다).
 
 **생략하면:** renderer는 markdown에 들어 있는 원래 `href`를 그대로 사용합니다.
 
@@ -231,16 +235,22 @@ const adapters = {
 ```ts
 type MarkdownImageViewerLabels = {
   actionBarAriaLabel: string;
-  closeButtonLabel: string;
-  dialogLabel: string;
-  nextButtonLabel: string;
-  previousButtonLabel: string;
-  slidePositionText: (index: number, total: number) => string;
-  thumbnailNavigationLabel: string;
-  zoomInButtonLabel: string;
-  zoomOutButtonLabel: string;
+  closeAriaLabel: string;
+  fitToScreenAriaLabel: string;
+  imageViewerAriaLabel?: string;
+  locateSourceAriaLabel: string;
+  nextAriaLabel: string;
+  openAriaLabel: string;
+  previousAriaLabel: string;
+  selectForFrameAriaLabel: string;
+  selectForFrameLabel: string;
+  thumbnailListAriaLabel: string;
+  zoomInAriaLabel: string;
+  zoomOutAriaLabel: string;
 };
 ```
+
+이 prop은 `Partial<MarkdownImageViewerLabels>`를 받으므로 필요한 라벨만 덮어쓸 수 있습니다. 모든 필드는 문자열이며 `imageViewerAriaLabel`은 선택입니다.
 
 기본 뷰어 UI는 유지하되, 문구를 제품 언어나 접근성 기준에 맞추고 싶을 때 사용합니다.
 

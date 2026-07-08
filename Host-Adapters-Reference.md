@@ -75,8 +75,12 @@ type EditorAttachment = {
 };
 
 type LinkEmbedData = {
-  // Shape provided by package internals. Your API layer should return
-  // an object that matches this shape. Inspect via chaeditor/core if needed.
+  description: string;
+  favicon: string | null;
+  image: string | null;
+  siteName: string;
+  title: string;
+  url: string;
 };
 
 type PreviewImageSource = string | { src: string };
@@ -143,7 +147,7 @@ type UploadEditorVideo = (payload: {
 
 **`onProgress`** — Called with a 0–100 percentage. Useful for progress bars in the upload UI.
 
-**`signal`** — Forward this to `fetch()` or your upload SDK to support abort. The editor calls `signal.abort()` if the user cancels the upload.
+**`signal`** — Forward this to `fetch()` or your upload SDK to support abort. If the user cancels the upload, the editor aborts the associated `AbortController`, which fires this `signal`.
 
 **If omitted:** Video helpers fall back to URL-only insertion flows.
 
@@ -178,7 +182,7 @@ type ResolveAttachmentHref = (payload: {
 ```
 
 Use this when your app stores attachment URLs as relative paths, signed token paths, or logical identifiers rather than final public URLs.
-Return `null` to suppress the link entirely.
+Return `null` to fall back to the original markdown `href` (the attachment card and its download button still render).
 
 **If omitted:** The renderer uses the original `href` from markdown as-is.
 
@@ -227,16 +231,22 @@ Provides localized or custom labels for the built-in image viewer modal.
 ```ts
 type MarkdownImageViewerLabels = {
   actionBarAriaLabel: string;
-  closeButtonLabel: string;
-  dialogLabel: string;
-  nextButtonLabel: string;
-  previousButtonLabel: string;
-  slidePositionText: (index: number, total: number) => string;
-  thumbnailNavigationLabel: string;
-  zoomInButtonLabel: string;
-  zoomOutButtonLabel: string;
+  closeAriaLabel: string;
+  fitToScreenAriaLabel: string;
+  imageViewerAriaLabel?: string;
+  locateSourceAriaLabel: string;
+  nextAriaLabel: string;
+  openAriaLabel: string;
+  previousAriaLabel: string;
+  selectForFrameAriaLabel: string;
+  selectForFrameLabel: string;
+  thumbnailListAriaLabel: string;
+  zoomInAriaLabel: string;
+  zoomOutAriaLabel: string;
 };
 ```
+
+The prop accepts `Partial<MarkdownImageViewerLabels>`, so you can override only the labels you need. All fields are strings; `imageViewerAriaLabel` is optional.
 
 Use this when the built-in viewer stays in place but the copy must match your product language or accessibility policy.
 

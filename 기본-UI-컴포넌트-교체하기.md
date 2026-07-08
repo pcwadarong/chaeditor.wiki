@@ -120,7 +120,7 @@ host 컴포넌트로 감싸더라도 전달받은 `className` 계열 props는 �
 
 바로 적용할 수 있는 host preset 템플릿은 아래에서 확인할 수 있습니다.
 
-- [recipes/host-presets/README.md](../../recipes/host-presets/README.md)
+- [recipes/host-presets/README.md](https://github.com/pcwadarong/chaeditor/blob/main/recipes/host-presets/README.md)
 
 제공하는 preset은 아래와 같습니다.
 
