@@ -93,6 +93,48 @@ Confirm that:
 
 <br/>
 
+## Publish
+
+Run one line at a time and stop on the first error. Do not append `# comments`. Depending on the shell they are passed as arguments.
+
+```bash
+export npm_config_registry=https://registry.npmjs.org/
+git switch main
+git restore styles.css styles-lite.css
+git pull --ff-only
+pnpm install
+git restore styles.css styles-lite.css
+npm login
+npm whoami
+npm version minor --ignore-scripts -m "🔧 chore: bump version to v%s"
+pnpm release
+git restore styles.css styles-lite.css
+git push --follow-tags
+```
+
+| Check | Why |
+| --- | --- |
+| `npm login` shows `registry.npmjs.org` | on a machine with another default registry, it logs in and publishes there |
+| two-factor authentication is enabled on the npm account | the upload is rejected with 403 otherwise |
+| both `git restore` lines ran | `pnpm install` and the build rewrite the two CSS files, which stops `npm version`. Commit first if you edited them yourself |
+| `npm version` has `-m` | the default message has no commit type and does not match the `commit-msg` hook |
+
+`--ignore-scripts` skips the Chromatic upload. Drop it when `CHROMATIC_PROJECT_TOKEN` is set.
+
+### When the upload fails
+
+`npm version` has already finished, so do not run it again. It would bump the version once more. Fix the cause and run only `npm publish`.
+
+### Confirm the release
+
+The new version may not resolve for a few minutes. The version appears first and the tarball can take a little longer.
+
+```bash
+curl -s https://registry.npmjs.org/-/package/chaeditor/dist-tags
+```
+
+<br/>
+
 ## Common pitfalls
 
 ### Verifying only against the source workspace
