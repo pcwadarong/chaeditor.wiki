@@ -88,6 +88,10 @@ graph LR
 ```
 ````
 
+## Data blocks
+
+Fences tagged `sequence`, `steps`, `flow`, `compare`, `bars`, `trend`, `share`, or `stats` render as diagrams and charts. See [[Drawing diagrams and charts with data blocks]] for the syntax. They ship in the version after `0.2.0`.
+
 ## See also
 
 - [[Host Adapters Reference]] — the `fetchLinkPreviewMeta` and `imageViewerLabels` adapters referenced above.

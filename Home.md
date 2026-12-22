@@ -31,6 +31,9 @@ If you are using `chaeditor` for the first time, this is the most practical read
 - [[Host Adapters Reference]]
   TypeScript-first contract reference for `uploadImage`, `uploadFile`, `uploadVideo`, `fetchLinkPreviewMeta`, `resolveAttachmentHref`, `renderImage`, and `imageViewerLabels`.
 
+- [[Drawing diagrams and charts with data blocks]]
+  Shows how to pick and write the eight data blocks, and how to check the ones a model writes.
+
 - [[Replacing default UI primitives]]
   Explains when to keep the package primitives, when to use `primitiveRegistry`, and how to replace package shells with host-owned UI components.
 
@@ -86,6 +89,9 @@ UI 소개보다 설정 순서, package 경계, host 책임, 릴리즈 전 점검
 
 - [[Host Adapter 레퍼런스]]
   `uploadImage`, `uploadFile`, `uploadVideo`, `fetchLinkPreviewMeta`, `resolveAttachmentHref`, `renderImage`, `imageViewerLabels`의 정확한 계약을 정리한 TypeScript 기준 레퍼런스입니다.
+
+- [[데이터 블록으로 도표와 차트 그리기]]
+  데이터 블록 8가지를 고르고 쓰는 방법, 모델이 쓴 블록을 검사하는 방법을 설명합니다.
 
 - [[기본 UI 컴포넌트 교체하기]]
   package 기본 primitive를 유지할지, `primitiveRegistry`를 써서 host UI shell로 교체할지 판단하는 기준과 적용 순서를 설명합니다.

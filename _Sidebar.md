@@ -11,6 +11,7 @@
 ### Reference
 
 - [[Markdown syntax and custom directives]]
+- [[Drawing diagrams and charts with data blocks]]
 - [[Host Adapters Reference]]
 - [[Replacing default UI primitives]]
 - [[Complex surfaces and host ownership]]
@@ -28,6 +29,7 @@
 ### 레퍼런스
 
 - [[마크다운 문법과 커스텀 지시어]]
+- [[데이터 블록으로 도표와 차트 그리기]]
 - [[Host Adapter 레퍼런스]]
 - [[기본 UI 컴포넌트 교체하기]]
 - [[복잡한 표면과 host 소유권 판단하기]]
